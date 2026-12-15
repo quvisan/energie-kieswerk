@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energie im Kieswerk</title>
+<meta name="claude:search" content="Ein Lernspiel zur mechanischen Energie für die Ausbildung in der Stein- und Erdenindustrie. Man arbeitet Schichten in einem gezeichneten Kieswerk mit Radlader, Muldenkipper, Brecher, Schwingsieb und Silo ab, sortiert Situationen nach Energieform, schätzt im Energie-Duell, spielt Formel-Memory, rechnet Aufgaben mit Lösungsweg und probiert Simulatoren bis hin zur Schwingung aus. Quiz, Rechentrainer und Formelkarte in Baumaschinengelb.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eeeae2,#141618);--ink:light-dark(#1c1e20,#ecebe6);--mute:light-dark(#5b5852,#a8a49b);--panel:light-dark(#fff,#202327);--line:light-dark(#d9d3c7,#363a3f);--acc:#c9480b;--yel:#f2b600;--yelD:#c79500;--ok:light-dark(#2b8a3e,#51cf66);--bad:light-dark(#c92a2a,#ff6b6b);--kin:light-dark(#d9480f,#ff8c42);--pot:light-dark(#1864ab,#5aa9f0);--fed:light-dark(#0b7285,#3bc9db)}
+:root{--cloud:light-dark(rgba(255,255,255,.85),rgba(80,96,112,.55));--sky1:light-dark(#8fbad6,#101924);--sky2:light-dark(#e3eef2,#2a3642);--sun:light-dark(#ffe9a8,#e6e1cc);--hill:light-dark(#c8d2ce,#25303a);--rk0:light-dark(#dcc7a2,#7d6e57);--rk1:light-dark(#c4ab82,#5f533f);--rk2:light-dark(#9f8660,#463d30);--grv:light-dark(#bf9d68,#7d6847);--grv2:light-dark(#a8957a,#655a49);--gnd:light-dark(#cdbd9c,#38332b);--glass:light-dark(#cfe6f0,#86a9ba);--con1:light-dark(#dcdfe1,#80868b);--con2:light-dark(#a6acb1,#4c5257)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:700}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.btn{min-height:46px;padding:10px 18px;border-radius:10px;border:2px solid transparent;background:var(--ink);color:var(--bg);font-weight:700}
+.btn.pri{background:var(--acc);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn:disabled{opacity:.5}
+.kick{margin:0;color:var(--mute);font-weight:600;font-size:14px}.lead{margin:0 0 14px;font-size:17px;max-width:70ch}
+.f{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;font-size:26px}
+main section{padding-block:20px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.haz{height:10px;background:repeating-linear-gradient(-45deg,#1c1e20 0 12px,var(--yel) 12px 24px)}
+header{background:var(--yel);color:#1c1e20}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding-block:18px 14px}
+header h1{font-size:clamp(34px,5.2vw,52px)}
+header p{margin:6px 0 0;font-weight:500;max-width:62ch}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#1c1e20;color:#fff;border-radius:999px;padding:4px 14px;font-weight:600;white-space:nowrap}
+.pill b{font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-left:6px}
+.pill.pb{border:0;min-height:40px;font:inherit;font-weight:600}.pill.pb[aria-pressed=false]{background:transparent;color:#1c1e20;box-shadow:inset 0 0 0 2px #1c1e20}
+.tab span{font:600 15px/1 Barlow,sans-serif;opacity:.75;margin-left:4px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;border:0;background:transparent;color:#1c1e20;padding:10px 16px 8px;min-height:46px;border-radius:10px 10px 0 0;font:700 19px/1 "Barlow Condensed",Barlow,sans-serif}
+.tab:hover{background:rgba(0,0,0,.08)}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<div class="haz"></div>
+<header>
+<div class="wrap top">
+<div><h1>Energie im Kieswerk</h1><p>Lernspiel zur mechanischen Energie · Maschinen- und Gerätetechnik · Verfahrensmechaniker/in in der Stein- und Erdenindustrie</p></div>
+<div class="pills"><span class="pill">Punkte<b id="hPts">0</b></span><span class="pill">Bestwert<b id="hBest">–</b></span><button class="pill pb" id="snd" aria-pressed="true">Ton an</button></div>
+</div>
+<nav class="wrap tabs" role="tablist" aria-label="Spielmodi">
+<button class="tab" role="tab" data-m="schicht" aria-selected="true">Schicht</button>
+<button class="tab" role="tab" data-m="sortieren" aria-selected="false">Sortier-Blitz</button>
+<button class="tab" role="tab" data-m="duell" aria-selected="false">Energie-Duell</button>
+<button class="tab" role="tab" data-m="memory" aria-selected="false">Formel-Memory</button>
+<button class="tab" role="tab" data-m="rechnen" aria-selected="false">Rechentraining</button>
+<button class="tab" role="tab" data-m="simulator" aria-selected="false">Simulator</button>
+<button class="tab" role="tab" data-m="formeln" aria-selected="false">Formelkarte</button>
+<button class="tab" role="tab" data-m="abzeichen" aria-selected="false">Abzeichen<span id="bCnt">0/13</span></button>
+</nav>
+</header>
+
+<main>
+<style>
+.scene{position:relative;border-radius:14px;overflow:hidden;background:var(--sky2);margin-bottom:16px}
+.scene svg{display:block;width:100%;height:auto}
+.y{fill:var(--yel)}.yd{fill:var(--yelD)}.gl{fill:var(--glass)}.dk{fill:#2a2c2f}.hub{fill:#9aa0a6}.gv{fill:var(--grv)}.gv2{fill:var(--grv2)}
+#fly{transform-box:fill-box;transform-origin:center;animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cl{fill:var(--cloud);animation:drift 38s ease-in-out infinite alternate}.cl.b{animation-duration:52s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-70px)}to{transform:translateX(90px)}}
+#sieb{animation:shake .09s linear infinite alternate}
+@keyframes shake{to{transform:translate(1.5px,-1.5px)}}
+.flow{animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.drop{animation:fall .8s linear infinite}
+@keyframes fall{0%{transform:translateY(-12px);opacity:0}25%{opacity:1}100%{transform:translateY(20px);opacity:0}}
+.mk{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;border:0;background:none;padding:4px;color:#1c1e20}
+.mk.l{flex-direction:row-reverse;transform:translate(calc(-100% + 24px),-50%)}
+.mk i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--yel);border:3px solid #1c1e20;font:700 20px/1 "Barlow Condensed",sans-serif}
+.mk span{background:#1c1e20;color:#fff;padding:3px 9px;border-radius:6px;font-weight:600;font-size:14px;white-space:nowrap}
+.mk.done i{background:#2b8a3e;color:#fff}
+.mk.cur i{animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,72,11,.75)}70%{box-shadow:0 0 0 14px rgba(201,72,11,0)}100%{box-shadow:0 0 0 0 rgba(201,72,11,0)}}
+@media(max-width:700px){.mk span{display:none}.mk i{width:34px;height:34px;font-size:17px}.mk.l{transform:translate(-50%,-50%)}}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+#task h2,#ctask h2{font-size:clamp(26px,3vw,34px);margin:4px 0 0}
+.q{font-size:clamp(18px,2.1vw,21px);font-weight:500;margin:10px 0 14px;max-width:62ch}
+.giv{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.giv li{background:var(--bg);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:12px 16px;min-height:50px;border-radius:10px;border:2px solid var(--line);background:var(--panel);font-size:17px;line-height:1.35}
+.opt:not(:disabled):hover{border-color:var(--acc)}
+.opt:disabled{color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
+.ansrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ansrow.mt{margin-top:8px}
+.ansrow input{width:10em;font-size:18px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);min-height:48px;font-variant-numeric:tabular-nums}
+.ansrow input:disabled{opacity:.8}
+.unit{font-weight:700;font-size:18px;margin-right:6px}
+.tipb{margin-top:14px;padding:12px 16px;border-radius:10px;background:color-mix(in srgb,var(--yel) 22%,var(--panel))}
+.tipb p{margin:4px 0 0}
+.fb{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--bg)}
+.fb h3{font-size:24px}.fb h3 span{font-size:18px;color:var(--mute);margin-left:6px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:8px 0 0;max-width:68ch}.fb .btn{margin-top:14px}
+.sol{margin:6px 0 0;padding-left:1.4em;font-variant-numeric:tabular-nums}.sol li{margin:3px 0}
+.side h3{font-size:26px}
+.big{margin:6px 0 14px}.big b{font:700 46px/1 "Barlow Condensed",sans-serif;color:var(--acc);margin-right:4px}
+.prog{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:2px}
+.prog button{width:100%;display:grid;grid-template-columns:1.4em minmax(0,1fr) auto 3em;gap:8px;align-items:center;text-align:left;background:none;border:0;border-radius:8px;padding:8px 6px;min-height:44px}
+.prog button:hover{background:var(--bg)}
+.prog .no{font:700 20px/1 "Barlow Condensed",sans-serif}
+.dots{display:flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.y{background:var(--ok)}.dots i.n{background:var(--bad)}
+.prog .pt{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.helms{display:flex;gap:10px;margin:14px 0 4px}.helms svg{width:72px;height:48px}
+.rows{display:grid;gap:8px;margin:16px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-weight:600}
+.rows .r b{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:20px;background:var(--bg);border-radius:10px;overflow:hidden}
+.track i{display:block;height:100%;width:0}
+.rev{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+</style>
+<section id="schicht">
+<div class="wrap">
+<p class="lead"><b id="shName">Frühschicht</b> im Kieswerk. Arbeite dich durch die fünf Stationen – an jeder warten drei Aufgaben zu Bewegungs-, Lage- und Federenergie. Pro Aufgabe gibt es bis zu 100 Punkte, und jede neue Schicht stellt die Aufgaben neu zusammen.</p>
+<div class="scene">
+<svg viewBox="0 0 1200 440" role="img" aria-label="Gezeichnetes Kieswerk: Abbauwand mit Radlader, Muldenkipper, Backenbrecher, Schwingsieb, Becherwerk und Silo">
+<defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+<linearGradient id="gSilo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--con1)"/><stop offset="1" style="stop-color:var(--con2)"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d9ca8"/><stop offset="1" stop-color="#5c6a75"/></linearGradient>
+</defs>
+<rect width="1200" height="440" fill="url(#gSky)"/>
+<circle cx="930" cy="64" r="28" style="fill:var(--sun)"/>
+<g class="cl"><ellipse cx="250" cy="62" rx="46" ry="15"/><ellipse cx="276" cy="52" rx="28" ry="17"/><ellipse cx="228" cy="55" rx="20" ry="12"/></g>
+<g class="cl b"><ellipse cx="640" cy="92" rx="38" ry="12"/><ellipse cx="660" cy="84" rx="22" ry="13"/></g>
+<path d="M0 246 Q150 196 320 226 T680 210 T1000 222 T1200 204 V362 H0Z" style="fill:var(--hill)"/>
+<path d="M0 95 H70 L92 150 H148 L172 210 H226 L256 290 L302 362 H0Z" style="fill:var(--rk1)"/>
+<path d="M58 95 H70 L92 150 H80Z M136 150 H148 L172 210 H160Z M214 210 H226 L256 290 L302 362 H282 L244 290Z" style="fill:var(--rk2)"/>
+<path d="M0 95 H70 L72 101 H0Z M92 150 H148 L150 156 H94Z M172 210 H226 L228 216 H174Z" style="fill:var(--rk0)"/>
+<path d="M0 128 H74 M0 182 H120 M0 246 H190 M0 312 H250 M30 262 L44 296 M110 196 L118 232" style="stroke:var(--rk2);stroke-width:2;fill:none;opacity:.6"/>
+<rect y="362" width="1200" height="78" style="fill:var(--gnd)"/>
+<path d="M0 362 H1200" style="stroke:var(--rk2);stroke-width:2"/>
+<path d="M196 362 Q226 320 262 328 Q292 336 312 362Z" class="gv"/>
+<path d="M214 352 l8 -6 8 4 -2 6Z M246 340 l10 -4 6 6 -8 5Z M270 350 l7 -5 6 5 -5 4Z" style="fill:var(--rk2)"/>
+<!-- Muldenkipper -->
+<ellipse cx="528" cy="362" rx="124" ry="6" opacity=".18"/>
+<rect class="dk" x="414" y="314" width="216" height="14"/>
+<path class="y" d="M408 258 H562 L550 316 H424Z"/>
+<path class="yd" d="M420 298 H554 L550 316 H424Z"/>
+<path d="M448 260 V314 M488 260 V314 M528 260 V314" style="stroke:var(--yelD)" stroke-width="3"/>
+<path class="gv" d="M410 258 Q476 220 560 258Z"/>
+<rect class="y" x="566" y="266" width="50" height="50" rx="5"/>
+<rect class="gl" x="578" y="274" width="32" height="20" rx="2"/>
+<rect class="y" x="612" y="292" width="28" height="24" rx="3"/>
+<path d="M630 298 V312 M635 298 V312" stroke="#3a3d40" stroke-width="2"/>
+<circle class="dk" cx="452" cy="332" r="30"/><circle class="hub" cx="452" cy="332" r="11"/>
+<circle class="dk" cx="508" cy="332" r="30"/><circle class="hub" cx="508" cy="332" r="11"/>
+<circle class="dk" cx="602" cy="332" r="30"/><circle class="hub" cx="602" cy="332" r="11"/>
+<!-- Radlader -->
+<ellipse cx="310" cy="362" rx="86" ry="5" opacity=".18"/>
+<rect class="dk" x="236" y="300" width="10" height="28" rx="2"/>
+<rect class="y" x="244" y="298" width="68" height="34" rx="5"/>
+<rect class="yd" x="244" y="320" width="68" height="12" rx="3"/>
+<rect class="dk" x="256" y="282" width="5" height="16"/>
+<rect class="y" x="292" y="258" width="44" height="50" rx="4"/>
+<rect class="gl" x="300" y="265" width="29" height="24" rx="2"/>
+<rect class="y" x="330" y="304" width="40" height="22" rx="3"/>
+<path d="M326 302 L390 256" stroke="#3a3d40" stroke-width="6" stroke-linecap="round"/>
+<path d="M342 308 L408 240" style="stroke:var(--yel)" stroke-width="12" stroke-linecap="round"/>
+<path d="M396 216 V244 Q398 256 412 256 H446 L454 232 Z" fill="#4b5157"/>
+<path class="gv" d="M396 216 Q422 190 454 232 Z"/>
+<circle class="dk" cx="278" cy="338" r="24"/><circle class="hub" cx="278" cy="338" r="9"/>
+<circle class="dk" cx="352" cy="338" r="24"/><circle class="hub" cx="352" cy="338" r="9"/>
+<!-- Arbeiter -->
+<rect x="645" y="346" width="5" height="16" fill="#2f3337"/><rect x="652" y="346" width="5" height="16" fill="#2f3337"/>
+<rect x="643" y="324" width="16" height="24" rx="4" fill="#ff7a1a"/><rect x="643" y="334" width="16" height="3" fill="#e9eef0"/>
+<circle cx="651" cy="316" r="7" fill="#d9a77e"/><path d="M642 314 a9 8 0 0 1 18 0 h2 v2 h-22 v-2z" fill="#fff"/>
+<!-- Abzugsband -->
+<path d="M700 350 L846 240" stroke="#2c2f33" stroke-width="7" stroke-linecap="round"/>
+<path class="flow" d="M703 341 L842 235" style="stroke:var(--grv)" stroke-width="6" stroke-linecap="round" stroke-dasharray="7 15" fill="none"/>
+<path d="M830 252 V362" stroke="#4a4f54" stroke-width="5"/>
+<!-- Backenbrecher -->
+<ellipse cx="740" cy="362" rx="80" ry="5" opacity=".18"/>
+<rect x="684" y="292" width="12" height="70" fill="#4a4f54"/><rect x="778" y="292" width="12" height="70" fill="#4a4f54"/>
+<rect x="704" y="306" width="44" height="26" rx="3" fill="#35607c"/>
+<rect x="676" y="236" width="128" height="60" rx="4" fill="url(#gSteel)"/>
+<rect x="676" y="236" width="128" height="5" fill="#a9b6bf"/>
+<path d="M658 168 H822 L788 236 H692Z" fill="#7b8a95"/>
+<path d="M672 176 H808 L782 230 H698Z" fill="#56626b"/>
+<path d="M690 160 l10 -12 14 4 4 8Z M716 160 l8 -16 16 2 6 14Z M748 160 l6 -10 14 2 2 8Z M772 160 l10 -8 10 4 0 4Z" style="fill:var(--rk1);stroke:var(--rk2);stroke-width:2"/>
+<rect x="652" y="160" width="176" height="9" rx="2" fill="#454d53"/>
+<g id="fly"><circle cx="806" cy="266" r="32" fill="none" stroke="#2a2d31" stroke-width="7"/><path d="M806 236 V296 M776 266 H836 M785 245 L827 287 M827 245 L785 287" stroke="#2a2d31" stroke-width="4"/><circle cx="806" cy="266" r="7" fill="#2a2d31"/></g>
+<!-- Schwingsieb -->
+<path d="M868 362 Q902 314 940 362Z" class="gv2"/>
+<path d="M972 362 Q1006 316 1044 362Z" class="gv"/>
+<g class="gv2"><circle class="drop" cx="900" cy="268" r="2.5"/><circle class="drop" cx="904" cy="286" r="2.5" style="animation-delay:-.2s"/><circle class="drop" cx="907" cy="304" r="2.5" style="animation-delay:-.4s"/><circle class="drop" cx="905" cy="322" r="2.5" style="animation-delay:-.6s"/></g>
+<g class="gv"><circle class="drop" cx="994" cy="276" r="3.5" style="animation-delay:-.1s"/><circle class="drop" cx="998" cy="292" r="3.5" style="animation-delay:-.3s"/><circle class="drop" cx="1002" cy="308" r="3.5" style="animation-delay:-.5s"/><circle class="drop" cx="1005" cy="324" r="3.5" style="animation-delay:-.7s"/></g>
+<rect x="846" y="288" width="18" height="74" fill="#4a4f54"/><rect x="958" y="304" width="18" height="58" fill="#4a4f54"/>
+<path d="M840 282 H872 V288 H840Z M950 298 H982 V304 H950Z" fill="#33383d"/>
+<path d="M856 246 L864 250.5 L848 255 L864 259.5 L848 264 L864 268.5 L848 273 L864 277.5 L856 282 M966 270 L974 273.5 L958 277 L974 280.5 L958 284 L974 287.5 L958 291 L974 294.5 L966 298" fill="none" style="stroke:var(--fed)" stroke-width="4" stroke-linejoin="round"/>
+<g id="sieb"><path d="M834 212 L988 246 V274 L834 240Z" fill="#4f6b80"/>
+<path d="M834 212 L988 246 V251 L834 217Z" fill="#7d97aa"/>
+<path d="M842 226 L980 256 M842 232 L980 262" stroke="#2f4352" stroke-width="2"/>
+<circle cx="900" cy="244" r="9" fill="#2f4352"/></g>
+<!-- Becherwerk und Silo -->
+<rect x="1048" y="338" width="36" height="24" rx="2" fill="#56626b"/>
+<rect x="1054" y="100" width="9" height="240" fill="#6b7782"/><rect x="1068" y="100" width="9" height="240" fill="#6b7782"/>
+<path class="flow" d="M1058.5 336 V108" style="stroke:var(--grv)" stroke-width="5" stroke-dasharray="6 16" fill="none"/>
+<path class="flow" d="M1072.5 108 V336" stroke="#3a3f44" stroke-width="5" stroke-dasharray="6 16" fill="none"/>
+<path d="M1046 106 V86 Q1065 68 1084 86 V106Z" fill="url(#gSteel)"/>
+<path d="M1080 92 L1124 120 L1118 128 L1076 102Z" fill="#6b7782"/>
+<rect x="1108" y="280" width="8" height="82" fill="#5c6369"/><rect x="1174" y="280" width="8" height="82" fill="#5c6369"/>
+<path d="M1104 280 H1186 L1158 318 H1132Z" style="fill:var(--con2)"/>
+<rect x="1138" y="318" width="14" height="10" fill="#4a4f54"/>
+<rect x="1104" y="122" width="82" height="158" fill="url(#gSilo)"/>
+<path d="M1104 160 H1186 M1104 200 H1186 M1104 240 H1186" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
+<path d="M1100 122 L1145 100 L1190 122Z" fill="#8a9196"/>
+<text x="1145" y="186" text-anchor="middle" font-size="16" font-weight="700" fill="#3a3f44">Splitt</text>
+</svg>
+<button class="mk" data-s="0" style="left:26.2%;top:52%"><i>1</i><span>Radlader</span></button>
+<button class="mk" data-s="1" style="left:49.2%;top:54.5%"><i>2</i><span>Muldenkipper</span></button>
+<button class="mk" data-s="2" style="left:61.7%;top:29%"><i>3</i><span>Brecher</span></button>
+<button class="mk" data-s="3" style="left:75.8%;top:44%"><i>4</i><span>Schwingsieb</span></button>
+<button class="mk l" data-s="4" style="left:88.7%;top:13%"><i>5</i><span>Becherwerk &amp; Silo</span></button>
+</div>
+<div class="grid">
+<article class="card" id="task" aria-live="polite"><p class="kick">Station 1 von 5</p><h2>Radlader</h2></article>
+<aside class="card side">
+<h3>Schichtfortschritt</h3>
+<p class="big"><b id="sPts">0</b>von 1.500 Punkten</p>
+<ol id="prog" class="prog"></ol>
+<button class="btn ghost" id="reset">Neue Schicht starten</button>
+</aside>
+</div>
+</div>
+</section>
+
+<style>
+.sortbox{display:grid;gap:14px;max-width:920px;margin-inline:auto}
+.timer{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.timer i{display:block;height:100%;width:100%;background:var(--acc)}
+.sstats{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;color:var(--mute);font-weight:600}
+.sstats b{color:var(--ink);font:700 22px/1 "Barlow Condensed",sans-serif;margin-left:4px}
+.scard{min-height:160px;display:grid;place-items:center;text-align:center;padding:20px;border-radius:12px;background:var(--bg);font-size:clamp(20px,3vw,28px);font-weight:600;line-height:1.25;border:3px solid transparent;transition:border-color .2s}
+.scard.ok{border-color:var(--ok)}.scard.no{border-color:var(--bad)}
+.sfb{min-height:3.2em;margin:0;color:var(--mute)}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bin{display:grid;justify-items:center;align-content:center;gap:4px;padding:14px 8px;border-radius:12px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--panel));color:var(--ink);min-height:128px}
+.bin svg{width:64px;height:40px;color:var(--c)}
+.bin b{font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.bin span{font-size:13px;color:var(--mute)}
+.bin:disabled{opacity:.6}
+.bin:not(:disabled):hover{background:color-mix(in srgb,var(--c) 24%,var(--panel))}
+@media(max-width:480px){.bin b{font-size:17px}.bin span{display:none}}
+.center{justify-content:center}
+.miss{margin:6px 0 0;padding-left:1.2em}.miss li{margin:6px 0}
+</style>
+<section id="sortieren" hidden>
+<div class="wrap">
+<p class="lead">60 Sekunden: Ordne jede Situation aus dem Werk der richtigen Energieform zu. Serien geben Bonuspunkte. Am Computer gehen auch die Tasten 1, 2 und 3.</p>
+<div class="card sortbox">
+<div><div class="timer"><i id="tbar"></i></div><div class="sstats"><span>Zeit<b id="tLeft">60 s</b></span><span>Punkte<b id="sScore">0</b></span><span>Serie<b id="sStreak">0</b></span><span>Bestwert<b id="sBest">–</b></span></div></div>
+<div id="scard" class="scard">Drück auf „Start“, dann geht es los.</div>
+<p id="sfb" class="sfb" aria-live="polite"></p>
+<div class="bins">
+<button class="bin" data-k="0" style="--c:var(--kin)" disabled><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 14h10M0 20h12M4 26h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M16 10h26l-2 18H18z" fill="currentColor"/><rect x="44" y="14" width="14" height="14" rx="2" fill="currentColor"/><circle cx="24" cy="31" r="5" fill="currentColor"/><circle cx="50" cy="31" r="5" fill="currentColor"/></svg><b>Kinetische Energie</b><span>Bewegung · Taste 1</span></button>
+<button class="bin" data-k="1" style="--c:var(--pot)" disabled><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M30 0v8" stroke="currentColor" stroke-width="2"/><path d="M22 8h16l3 12H19z" fill="currentColor"/><path d="M8 38h48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M50 22v14M46 26l4-4 4 4M46 32l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg><b>Potenzielle Energie</b><span>Lage · Taste 2</span></button>
+<button class="bin" data-k="2" style="--c:var(--fed)" disabled><svg viewBox="0 0 64 40" aria-hidden="true"><rect x="14" y="4" width="36" height="6" rx="2" fill="currentColor"/><path d="M32 10l10 4-20 5 20 5-20 5 10 4" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/><rect x="14" y="34" width="36" height="5" rx="2" fill="currentColor"/></svg><b>Federenergie</b><span>Spannung · Taste 3</span></button>
+</div>
+<div class="ansrow center"><button class="btn pri" id="sStart">Start</button></div>
+<div id="send"></div>
+</div>
+</div>
+</section>
+
+<style>
+.dbox{display:grid;gap:14px;max-width:920px;margin-inline:auto}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;color:var(--mute);font-weight:600}
+.dhead b{color:var(--ink);font:700 22px/1 "Barlow Condensed",sans-serif;margin-left:4px}
+.dhead .btn{margin-left:auto}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px}
+.vs{align-self:center;font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--mute)}
+.dc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px;border-radius:12px;border:3px solid var(--line);background:color-mix(in srgb,var(--c) 9%,var(--panel));color:var(--ink);min-height:210px;font-size:16px}
+.dc:not(:disabled):hover{border-color:var(--c)}
+.dc:disabled{color:var(--ink)}
+.dc svg{width:56px;height:35px;color:var(--c)}
+.dc .ty{font-size:14px;font-weight:600;color:var(--mute)}
+.dc .nm{font:700 clamp(22px,2.6vw,28px)/1.1 "Barlow Condensed",sans-serif;margin-bottom:4px}
+.dc .ev{margin-top:auto;padding-top:10px;font:700 32px/1 "Barlow Condensed",sans-serif;color:var(--c)}
+.dc .track{display:block;width:100%;margin-top:6px}
+.dc.win{border-color:var(--ok)}.dc.pick:not(.win){border-color:var(--bad)}
+@media(max-width:560px){.duel{grid-template-columns:minmax(0,1fr)}.vs{justify-self:center}.dc{min-height:0}}
+</style>
+<section id="duell" hidden>
+<div class="wrap">
+<p class="lead">Zwei Situationen aus dem Werk – welche hat mehr Energie? Erst schätzen, dann nachrechnen. Zehn Runden pro Spiel.</p>
+<div class="card dbox">
+<div class="dhead"><span>Runde<b id="dRound">1</b> von 10</span><span>Richtig<b id="dScore">0</b></span><span>Bestwert<b id="dBest">–</b></span></div>
+<div class="duel"><button class="dc" id="dA"></button><div class="vs">oder</div><button class="dc" id="dB"></button></div>
+<div id="dfb" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<style>
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mc{min-height:96px;border-radius:10px;border:2px solid #1c1e20;background:repeating-linear-gradient(-45deg,#1c1e20 0 10px,#2b2e32 10px 20px);color:var(--ink);padding:6px;display:grid;place-items:center;text-align:center;font:600 19px/1.15 "Barlow Condensed",Barlow,sans-serif}
+.mc .bk{color:var(--yel);font-size:34px}
+.mc.up{background:var(--panel);border-color:var(--acc)}
+.mc.m{background:color-mix(in srgb,var(--ok) 16%,var(--panel));border-color:var(--ok)}
+.mc:disabled{color:var(--ink);cursor:default}
+@media(max-width:480px){.mc{font-size:16px;min-height:82px;padding:4px}.mgrid{gap:6px}}
+</style>
+<section id="memory" hidden>
+<div class="wrap">
+<p class="lead">Finde die Paare aus Formelzeichen, Formeln, Einheiten und Merksätzen. Jede Runde mischt acht von fünfzehn Paaren – je weniger Züge, desto besser.</p>
+<div class="card dbox">
+<div class="dhead"><span>Züge<b id="mMoves">0</b></span><span>Paare<b id="mPairs">0</b> von 8</span><span>Bestwert<b id="mBest">–</b></span><button class="btn ghost" id="mNew">Neu mischen</button></div>
+<div class="mgrid" id="mGrid"></div>
+<p id="mfb" class="sfb" aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<style>
+.side select{width:100%;min-height:46px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:16px;margin:4px 0 14px}
+.cstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.cstat div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.cstat b{display:block;font:700 30px/1.1 "Barlow Condensed",sans-serif;color:var(--acc)}
+.cstat span{font-size:14px;color:var(--mute);font-weight:600}
+</style>
+<section id="rechnen" hidden>
+<div class="wrap">
+<p class="lead">Immer neue Aufgaben mit wechselnden Werten aus dem Werk. Rechne mit g = 9,81 m/s² – gewertet wird auf 2 % genau. Komma oder Punkt sind beide erlaubt.</p>
+<div class="grid">
+<article class="card" id="ctask" aria-live="polite"></article>
+<aside class="card side">
+<h3>Training</h3>
+<label for="lvl" class="kick">Schwierigkeit</label>
+<select id="lvl"><option value="1">Grundaufgaben: Formel einsetzen</option><option value="2">Fortgeschritten: Umstellen und Vergleichen</option><option value="m">Gemischt</option></select>
+<div class="cstat"><div><b id="cSolved">0</b><span>gelöst</span></div><div><b id="cStreak">0</b><span>Serie</span></div><div><b id="cQuote">–</b><span>Quote</span></div></div>
+<button class="btn ghost" id="cNew">Andere Aufgabe</button>
+</aside>
+</div>
+</div>
+</section>
+
+<style>
+.segs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.seg{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--panel);font-weight:700}
+.seg[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sim{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:840px){.sim{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.simfig{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--sky2);display:grid;place-items:center}
+.simfig svg{display:block;width:100%;height:auto;max-height:72vh}
+.simc h3{font-size:28px;margin-bottom:6px}
+.rng{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;margin-top:12px}
+.rng output{font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc);height:36px;margin:0}
+.bars{display:grid;gap:8px;margin:16px 0}
+.bar{display:grid;grid-template-columns:3em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-weight:600}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.figs div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.figs span{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.figs b{font:700 24px/1.15 "Barlow Condensed",sans-serif}
+.note{margin:14px 0 0;color:var(--mute)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;margin:8px 0 6px}
+.chk input{width:22px;height:22px;accent-color:var(--acc);margin:0}
+</style>
+<section id="simulator" hidden>
+<div class="wrap">
+<p class="lead">Verändere die Werte und beobachte, wie sich die Energie verhält.</p>
+<div class="segs" role="tablist" aria-label="Simulation">
+<button class="seg" role="tab" data-s="fall" aria-selected="true">Fallender Stein</button>
+<button class="seg" role="tab" data-s="feder" aria-selected="false">Siebfeder</button>
+<button class="seg" role="tab" data-s="fahr" aria-selected="false">Muldenkipper</button>
+<button class="seg" role="tab" data-s="schwing" aria-selected="false">Schwingung</button>
+</div>
+
+<div class="sim" id="sim-fall">
+<figure class="simfig">
+<svg viewBox="0 0 360 400" role="img" aria-label="Ein Stein fällt vom Förderbandabwurf zu Boden">
+<defs>
+<linearGradient id="gSkyF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" style="fill:var(--ink)"/></marker>
+<marker id="arK" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" style="fill:var(--kin)"/></marker>
+</defs>
+<rect width="360" height="400" fill="url(#gSkyF)"/>
+<g style="stroke:var(--mute);fill:var(--mute)" font-size="12" text-anchor="end">
+<path d="M330 370 H344 M330 315 H344 M330 260 H344 M330 205 H344 M330 150 H344 M330 95 H344 M330 40 H344 M344 40 V370" fill="none" stroke-width="1.5"/>
+<text x="326" y="374" stroke="none">0 m</text><text x="326" y="319" stroke="none">5 m</text><text x="326" y="264" stroke="none">10 m</text><text x="326" y="209" stroke="none">15 m</text><text x="326" y="154" stroke="none">20 m</text><text x="326" y="99" stroke="none">25 m</text><text x="326" y="44" stroke="none">30 m</text>
+</g>
+<path id="fSup" d="M60 0 V370" stroke="#4a4f54" stroke-width="5"/>
+<path id="fBelt" d="M0 0 L122 0" stroke="#2c2f33" stroke-width="8" stroke-linecap="round"/>
+<circle id="fDrum" cx="122" cy="0" r="8" fill="#56626b"/>
+<rect y="370" width="360" height="30" style="fill:var(--gnd)"/>
+<path d="M100 370 Q150 352 200 370Z" class="gv"/>
+<path id="fDim" d="M215 0 V370" style="stroke:var(--ink)" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text id="fDimT" x="224" y="200" font-size="15" font-weight="700" style="fill:var(--ink)">h</text>
+<path id="fVel" d="M138 0 V0" style="stroke:var(--kin)" stroke-width="4" marker-end="url(#arK)" opacity="0"/>
+<path id="fStone" d="M-10 -4 L-4 -10 L6 -9 L11 -2 L8 8 L-3 10 L-10 5Z" style="fill:var(--rk1);stroke:var(--rk2)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<text id="fHit" x="138" y="392" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)" opacity="0">Aufprall!</text>
+</svg>
+</figure>
+<div class="card simc">
+<h3>Lageenergie wird zu Bewegungsenergie</h3>
+<label class="rng" for="fm"><span>Masse des Steins</span><output id="ofm">5 kg</output></label><input type="range" id="fm" min="0.5" max="20" step="0.5" value="5">
+<label class="rng" for="fh"><span>Fallhöhe</span><output id="ofh">12 m</output></label><input type="range" id="fh" min="1" max="30" step="0.5" value="12">
+<div class="ansrow mt"><button class="btn pri" id="fGo">Fallen lassen</button><button class="btn ghost" id="fBack">Zurück nach oben</button></div>
+<div class="bars">
+<div class="bar"><span>E<sub>pot</sub></span><div class="track"><i id="bPot" style="background:var(--pot)"></i></div><b id="vPot"></b></div>
+<div class="bar"><span>E<sub>kin</sub></span><div class="track"><i id="bKin" style="background:var(--kin)"></i></div><b id="vKin"></b></div>
+</div>
+<div class="figs"><div><span>Gesamtenergie</span><b id="fE"></b></div><div><span>Aufprall mit</span><b id="fV"></b></div><div><span>Fallzeit</span><b id="fT"></b></div></div>
+<p class="note">Die Summe bleibt gleich: Was an Höhe verloren geht, kommt als Geschwindigkeit dazu. Die Aufprallgeschwindigkeit hängt nicht von der Masse ab – die Energie schon.</p>
+</div>
+</div>
+
+<div class="sim" id="sim-feder" hidden>
+<figure class="simfig">
+<svg viewBox="0 0 360 320" role="img" aria-label="Schraubenfeder unter einem Siebkasten wird zusammengedrückt">
+<defs><linearGradient id="gSkyS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+<rect width="360" height="320" fill="url(#gSkyS)"/>
+<rect y="300" width="360" height="20" style="fill:var(--gnd)"/>
+<rect x="120" y="286" width="120" height="14" fill="#4a4f54"/>
+<path d="M30 136 H300" style="stroke:var(--mute)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="30" y="128" font-size="12" style="fill:var(--mute)">entspannte Federlänge</text>
+<path id="sSpr" d="" fill="none" style="stroke:var(--fed)" stroke-width="5" stroke-linejoin="round"/>
+<g id="sBox"><rect x="90" y="0" width="180" height="64" rx="4" fill="#4f6b80"/><rect x="90" y="0" width="180" height="7" rx="3" fill="#7d97aa"/><path d="M100 22 H260 M100 32 H260 M100 42 H260" stroke="#2f4352" stroke-width="2"/><text x="180" y="58" text-anchor="middle" font-size="12" fill="#e9eef0">Siebkasten</text></g>
+<path id="sBr" d="" style="stroke:var(--ink)" stroke-width="1.5" fill="none"/>
+<text id="sLbl" x="326" y="160" text-anchor="end" font-size="14" font-weight="700" style="fill:var(--ink)"></text>
+</svg>
+</figure>
+<div class="card simc">
+<h3>Spannenergie einer Siebfeder</h3>
+<label class="rng" for="sd"><span>Federkonstante D</span><output id="osd">80 N/mm</output></label><input type="range" id="sd" min="10" max="200" step="10" value="80">
+<label class="rng" for="ss"><span>Federweg s</span><output id="oss">25 mm</output></label><input type="range" id="ss" min="0" max="60" step="1" value="25">
+<div class="bars">
+<div class="bar"><span>E<sub>F</sub></span><div class="track"><i id="bSE" style="background:var(--fed)"></i></div><b id="vSE"></b></div>
+<div class="bar"><span>F</span><div class="track"><i id="bSF" style="background:var(--ink)"></i></div><b id="vSF"></b></div>
+</div>
+<div class="figs"><div><span>Spannenergie</span><b id="sE"></b></div><div><span>Federkraft F = D · s</span><b id="sF"></b></div><div><span>Bei halbem Weg</span><b id="sH"></b></div></div>
+<p class="note">Die Kraft wächst gleichmäßig mit dem Federweg, die Energie mit dem Quadrat: doppelter Weg, doppelte Kraft, vierfache Energie.</p>
+</div>
+</div>
+
+<div class="sim" id="sim-fahr" hidden>
+<figure class="simfig">
+<svg viewBox="0 0 360 180" role="img" aria-label="Fahrender Muldenkipper">
+<defs><linearGradient id="gSkyT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+<rect width="360" height="180" fill="url(#gSkyT)"/>
+<path d="M0 120 Q90 96 180 112 T360 104 V150 H0Z" style="fill:var(--hill)"/>
+<rect y="150" width="360" height="30" style="fill:var(--gnd)"/>
+<path d="M0 164 H360" style="stroke:var(--rk0)" stroke-width="3" stroke-dasharray="18 14"/>
+<g id="tr" transform="translate(100 65) scale(.6)"><g transform="translate(-408 -220)">
+<path id="tLines" d="M330 262 H392 M310 280 H392 M340 298 H392" style="stroke:var(--mute)" stroke-width="5" stroke-linecap="round"/>
+<rect class="dk" x="414" y="314" width="216" height="14"/>
+<path class="y" d="M408 258 H562 L550 316 H424Z"/>
+<path class="yd" d="M420 298 H554 L550 316 H424Z"/>
+<path class="gv" d="M410 258 Q476 220 560 258Z"/>
+<rect class="y" x="566" y="266" width="50" height="50" rx="5"/>
+<rect class="gl" x="578" y="274" width="32" height="20" rx="2"/>
+<rect class="y" x="612" y="292" width="28" height="24" rx="3"/>
+<circle class="dk" cx="452" cy="332" r="30"/><circle class="hub" cx="452" cy="332" r="11"/>
+<circle class="dk" cx="508" cy="332" r="30"/><circle class="hub" cx="508" cy="332" r="11"/>
+<circle class="dk" cx="602" cy="332" r="30"/><circle class="hub" cx="602" cy="332" r="11"/>
+</g></g>
+</svg>
+</figure>
+<div class="card simc">
+<h3>Bewegungsenergie eines Muldenkippers</h3>
+<label class="rng" for="tm"><span>Masse (beladen)</span><output id="otm">40 t</output></label><input type="range" id="tm" min="5" max="80" step="1" value="40">
+<label class="rng" for="tv"><span>Geschwindigkeit</span><output id="otv">30 km/h</output></label><input type="range" id="tv" min="0" max="60" step="1" value="30">
+<div class="bars">
+<div class="bar"><span>E<sub>kin</sub></span><div class="track"><i id="bTE" style="background:var(--kin)"></i></div><b id="vTE"></b></div>
+</div>
+<div class="figs"><div><span>Kinetische Energie</span><b id="tE"></b></div><div><span>Geschwindigkeit</span><b id="tV"></b></div><div><span>Wie ein Sturz aus</span><b id="tH"></b></div></div>
+<p class="note" id="tNote"></p>
+</div>
+</div>
+
+<div class="sim" id="sim-schwing" hidden>
+<figure class="simfig">
+<svg viewBox="0 0 360 320" role="img" aria-label="Ein Siebkasten schwingt auf einer Feder auf und ab">
+<defs><linearGradient id="gSkyO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+<marker id="arO" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" style="fill:var(--kin)"/></marker></defs>
+<rect width="360" height="320" fill="url(#gSkyO)"/>
+<rect y="300" width="360" height="20" style="fill:var(--gnd)"/>
+<rect x="120" y="286" width="120" height="14" fill="#4a4f54"/>
+<path d="M30 156 H330" style="stroke:var(--mute)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="30" y="148" font-size="12" style="fill:var(--mute)">Ruhelage (Unterkante Siebkasten)</text>
+<path id="oSpr" d="" fill="none" style="stroke:var(--fed)" stroke-width="5" stroke-linejoin="round"/>
+<g id="oBox"><rect x="90" y="0" width="180" height="64" rx="4" fill="#4f6b80"/><rect x="90" y="0" width="180" height="7" rx="3" fill="#7d97aa"/><path d="M100 22 H260 M100 32 H260 M100 42 H260" stroke="#2f4352" stroke-width="2"/><circle cx="180" cy="32" r="9" fill="#2f4352"/></g>
+<path id="oVel" d="M300 0 V0" style="stroke:var(--kin)" stroke-width="4" marker-end="url(#arO)" opacity="0"/>
+</svg>
+</figure>
+<div class="card simc">
+<h3>Schwingsieb: Feder- und Bewegungsenergie im Wechsel</h3>
+<label class="rng" for="om"><span>Masse des Siebkastens</span><output id="oom">800 kg</output></label><input type="range" id="om" min="200" max="2000" step="100" value="800">
+<label class="rng" for="oD"><span>Federkonstante aller Federn</span><output id="ooD">200 N/mm</output></label><input type="range" id="oD" min="50" max="500" step="10" value="200">
+<label class="rng" for="oA"><span>Schwingweite (Amplitude)</span><output id="ooA">6 mm</output></label><input type="range" id="oA" min="2" max="10" step="1" value="6">
+<label class="chk" for="oSlow"><input type="checkbox" id="oSlow" checked> Zeitlupe (5-mal langsamer)</label>
+<div class="ansrow"><button class="btn pri" id="oGo">Start</button><button class="btn ghost" id="oStep">Einzelschritt</button></div>
+<div class="bars">
+<div class="bar"><span>E<sub>F</sub></span><div class="track"><i id="bOF" style="background:var(--fed)"></i></div><b id="vOF"></b></div>
+<div class="bar"><span>E<sub>kin</sub></span><div class="track"><i id="bOK" style="background:var(--kin)"></i></div><b id="vOK"></b></div>
+</div>
+<div class="figs"><div><span>Eigenfrequenz</span><b id="oF"></b></div><div><span>Höchste Geschwindigkeit</span><b id="oV"></b></div><div><span>Gesamtenergie</span><b id="oE"></b></div></div>
+<p class="note">Im Umkehrpunkt steht der Siebkasten kurz still – dann steckt alle Energie in den Federn. In der Ruhelage ist er am schnellsten – dann ist alles Bewegungsenergie. Die Federenergie ist hier auf die Ruhelage bezogen. Im Betrieb treibt ein Unwuchtmotor das Sieb an und ersetzt, was durch Reibung und Dämpfung verloren geht.</p>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.fcards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-bottom:16px}
+.fc svg{width:64px;height:40px;color:var(--c)}
+.fc h3{font-size:30px;margin-top:8px}
+.fbig{font:700 clamp(30px,3.6vw,40px)/1.1 "Barlow Condensed",sans-serif;color:var(--c);margin:14px 0}
+.fc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0 0 12px}
+.fc dt{font-weight:700}.fc dd{margin:0}
+.fc p{margin:8px 0 0}
+.ex{background:var(--bg);border-radius:10px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.um{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.um b{width:100%;font-size:14px;color:var(--mute)}
+.um span{font:600 21px/1.2 "Barlow Condensed",sans-serif;color:var(--c)}
+.cons{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-bottom:16px}
+@media(min-width:860px){.cons{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}}
+.cons h3,.units h3{font-size:30px}
+.cons p{margin:10px 0 0;max-width:62ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vb{display:flex;gap:6px;align-items:flex-end;height:130px;border-bottom:2px solid var(--line)}
+.vb i{flex:1;border-radius:6px 6px 0 0}
+.steps p{margin:6px 0 0;font-weight:600;font-size:15px;text-align:center}
+.steps small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-top:10px}
+.lg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.chips li{background:var(--bg);border-radius:10px;padding:8px 14px;font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+<section id="formeln" hidden>
+<div class="wrap">
+<p class="lead">Alles Wichtige auf einen Blick. Rechne in Grundeinheiten – kg, m, s, N –, dann kommt das Ergebnis in Joule heraus.</p>
+<div class="fcards">
+<article class="card fc" style="--c:var(--kin)">
+<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 14h10M0 20h12M4 26h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M16 10h26l-2 18H18z" fill="currentColor"/><rect x="44" y="14" width="14" height="14" rx="2" fill="currentColor"/><circle cx="24" cy="31" r="5" fill="currentColor"/><circle cx="50" cy="31" r="5" fill="currentColor"/></svg>
+<h3>Kinetische Energie</h3><p class="kick">Bewegungsenergie</p>
+<p class="fbig">E<sub>kin</sub> = ½ · m · v²</p>
+<dl><dt>m</dt><dd>Masse in kg</dd><dt>v</dt><dd>Geschwindigkeit in m/s</dd></dl>
+<p><b>Merke:</b> Doppelte Geschwindigkeit, vierfache Energie – und etwa vierfacher Bremsweg.</p>
+<p class="um"><b>Umgestellt</b><span>v = √(2 · E<sub>kin</sub> : m)</span><span>m = 2 · E<sub>kin</sub> : v²</span></p>
+<p class="ex">Radlader, 18 t, 18 km/h = 5 m/s:<br>½ · 18.000 kg · (5 m/s)² = 225 kJ</p>
+</article>
+<article class="card fc" style="--c:var(--pot)">
+<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M30 0v8" stroke="currentColor" stroke-width="2"/><path d="M22 8h16l3 12H19z" fill="currentColor"/><path d="M8 38h48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M50 22v14M46 26l4-4 4 4M46 32l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+<h3>Potenzielle Energie</h3><p class="kick">Lageenergie</p>
+<p class="fbig">E<sub>pot</sub> = m · g · h</p>
+<dl><dt>m</dt><dd>Masse in kg</dd><dt>g</dt><dd>Fallbeschleunigung 9,81 m/s²</dd><dt>h</dt><dd>Höhe über der Bezugsebene in m</dd></dl>
+<p><b>Merke:</b> Doppelte Höhe, doppelte Energie. Die Bezugsebene (meist der Boden) vorher festlegen.</p>
+<p class="um"><b>Umgestellt</b><span>h = E<sub>pot</sub> : (m · g)</span><span>m = E<sub>pot</sub> : (g · h)</span></p>
+<p class="ex">3 t Kies, 3,5 m angehoben:<br>3.000 kg · 9,81 m/s² · 3,5 m ≈ 103 kJ</p>
+</article>
+<article class="card fc" style="--c:var(--fed)">
+<svg viewBox="0 0 64 40" aria-hidden="true"><rect x="14" y="4" width="36" height="6" rx="2" fill="currentColor"/><path d="M32 10l10 4-20 5 20 5-20 5 10 4" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/><rect x="14" y="34" width="36" height="5" rx="2" fill="currentColor"/></svg>
+<h3>Federenergie</h3><p class="kick">Spannenergie</p>
+<p class="fbig">E<sub>F</sub> = ½ · D · s²</p>
+<dl><dt>D</dt><dd>Federkonstante in N/m (auch Federrate R oder c); 1 N/mm = 1.000 N/m</dd><dt>s</dt><dd>Federweg in m</dd></dl>
+<p><b>Merke:</b> Doppelter Federweg, doppelte Kraft (F = D · s), vierfache Energie.</p>
+<p class="um"><b>Umgestellt</b><span>s = √(2 · E<sub>F</sub> : D)</span><span>D = 2 · E<sub>F</sub> : s²</span><span>D = F : s</span></p>
+<p class="ex">Siebfeder, 80 N/mm, 25 mm:<br>½ · 80.000 N/m · (0,025 m)² = 25 J</p>
+</article>
+</div>
+<div class="card cons">
+<div>
+<h3>Energieerhaltung</h3>
+<p>Energie geht nicht verloren, sie wird nur umgewandelt. Ohne Reibung gilt:<br><span class="f">E<sub>pot</sub> + E<sub>kin</sub> + E<sub>F</sub> = konstant</span></p>
+<p>Für den freien Fall folgt daraus m · g · h = ½ · m · v², also <span class="f">v = √(2 · g · h)</span> – die Masse kürzt sich heraus. In der Praxis wird immer ein Teil zu Wärme, Schall und Verformung: in Bremsen, Lagern und beim Aufprall im Brecher.</p>
+</div>
+<div>
+<div class="steps">
+<div><div class="vb"><i style="height:100%;background:var(--pot)"></i><i style="height:0;background:var(--kin)"></i></div><p>Oben<small>Höhe h, v = 0</small></p></div>
+<div><div class="vb"><i style="height:50%;background:var(--pot)"></i><i style="height:50%;background:var(--kin)"></i></div><p>Halbe Höhe<small>halb und halb</small></p></div>
+<div><div class="vb"><i style="height:0;background:var(--pot)"></i><i style="height:100%;background:var(--kin)"></i></div><p>Unten<small>h = 0, v maximal</small></p></div>
+</div>
+<div class="lg"><span style="--c:var(--pot)">Potenzielle Energie</span><span style="--c:var(--kin)">Kinetische Energie</span></div>
+</div>
+</div>
+<div class="card units">
+<h3>Einheiten umrechnen</h3>
+<ul class="chips"><li>1 J = 1 N · m = 1 kg · m²/s²</li><li>1 kJ = 1.000 J</li><li>1 MJ = 1.000.000 J</li><li>km/h : 3,6 = m/s</li><li>m/s · 3,6 = km/h</li><li>1 t = 1.000 kg</li><li>1 N/mm = 1.000 N/m</li><li>1 mm = 0,001 m</li><li>1 J = 1.000 N · mm</li></ul>
+</div>
+</div>
+</section>
+
+<style>
+.bhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:14px}
+.bhead b{font:700 52px/1 "Barlow Condensed",sans-serif;color:var(--acc)}
+.bhead span{font-size:18px;font-weight:600}
+.bgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.bd{display:flex;gap:14px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--mute)}
+.bd svg{flex:none;width:64px;height:64px}
+.bd b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.bd p{margin:2px 0 4px;font-size:15px;line-height:1.35}
+.bd.on{border-color:var(--yel);background:color-mix(in srgb,var(--yel) 12%,var(--panel))}
+.bd.on p{color:var(--ink)}
+</style>
+<section id="abzeichen" hidden>
+<div class="wrap">
+<div class="bhead"><b id="bBig">0</b><span>von 13 Abzeichen gesammelt</span></div>
+<p class="lead">Abzeichen gibt es in allen Spielmodi – für gute Schichten, schnelles Sortieren, sicheres Schätzen, ein gutes Gedächtnis und sauberes Rechnen. Sie bleiben in diesem Browser gespeichert.</p>
+<div class="bgrid" id="bGrid"></div>
+</div>
+</section>
+</main>
+
+<style>
+footer{background:#1c1e20;color:#d8d4cb;padding-block:18px 26px}
+footer p{margin:0;max-width:80ch;font-size:15px}
+</style>
+<div class="haz"></div>
+<footer><div class="wrap"><p>Rechne mit g = 9,81 m/s². Rechenergebnisse werden auf ±2 % genau gewertet. Fortschritt, Bestwerte und Abzeichen bleiben nur in diesem Browser gespeichert.</p></div></footer>
+<style>
+#toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;gap:12px;align-items:center;background:#1c1e20;color:#fff;border-radius:14px;padding:10px 20px 10px 10px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100% - 32px)}
+#toast[hidden]{display:none}
+#toast svg{width:48px;height:48px;flex:none}
+#toast span{display:block;font-size:13px;color:#d8d4cb}
+#toast b{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+#toast.in{animation:up .35s ease-out}
+@keyframes up{from{transform:translate(-50%,30px);opacity:0}}
+.share{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.share .ansrow{margin-top:6px}.share .ansrow input{width:14em}
+.share textarea{display:block;width:100%;margin-top:8px;font:15px/1.4 Barlow,sans-serif;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.helms svg{animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards}.helms svg:nth-child(2){animation-delay:.15s}.helms svg:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+</style>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+{
+const G=9.81;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=(x,d=2)=>Number(x).toLocaleString('de-DE',{maximumFractionDigits:d});
+const fE=J=>J>=1e6?fmt(J/1e6,2)+' MJ':J>=1e3?fmt(J/1e3,1)+' kJ':fmt(J,1)+' J';
+const parseNum=s=>{s=String(s).trim().replace(/\s/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)};
+const near=(v,a)=>Math.abs(v-a)<=Math.abs(a)*0.02+1e-9;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rr=(a,b,s)=>+(a+s*Math.floor(Math.random()*(Math.round((b-a)/s)+1))).toFixed(4);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KEY='kieswerk-energie-v1';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const CAT=['Kinetische Energie','Potenzielle Energie','Federenergie'];
+const MODES=['schicht','sortieren','duell','memory','rechnen','simulator','formeln','abzeichen'];
+
+/* ---------- Ton ---------- */
+let ac=null;
+const soundOn=()=>store.sound!==false;
+const SEQ={ok:[[660,.07],[880,.12]],no:[[196,.2]],win:[[523,.09],[659,.09],[784,.09],[1047,.25]],tick:[[392,.05]]};
+function snd(k){
+ if(!soundOn())return;
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let t=ac.currentTime+.01;
+  SEQ[k].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=k==='no'?'square':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(k==='no'?.05:.14,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.03);t+=d})}catch(e){}
+}
+function sndBtn(){const b=$('#snd'),on=soundOn();b.setAttribute('aria-pressed',String(on));b.textContent=on?'Ton an':'Ton aus'}
+$('#snd').addEventListener('click',()=>{store.sound=!soundOn();save();sndBtn();snd('ok')});
+
+/* ---------- Abzeichen ---------- */
+const SYM={helm:['M17 41a15 15 0 0 1 30 0z M13 41h38v5H13z',1],star:['M32 14 L37 26 50 27 40 35.5 43 48 32 41 21 48 24 35.5 14 27 27 26Z',1],moon:['M36 16a16 16 0 1 0 12 25a12.5 12.5 0 1 1-12-25z',1],doc:['M22 16h20v32H22z M27 25h10 M27 31h10 M27 37h6',0],clock:['M32 18a14 14 0 1 1 0 28a14 14 0 1 1 0-28z M32 24v8l6 4',0],check:['M19 33l9 9 17-19',0],bars:['M17 46V32h9v14z M38 46V19h9v27z',1],cards:['M16 24h16v22H16z M32 18h16v22H32z',0],sum:['M43 19H21l11 13-11 13h22',0],wave:['M13 32q4.75-13 9.5 0t9.5 0t9.5 0t9.5 0',0]};
+const plq=(s,on)=>{const [d,f]=SYM[s],c=on?'#1c1e20':'currentColor';return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="${on?'#f2b600':'none'}" stroke="${c}" stroke-width="3"/><path d="${d}" ${f?`fill="${c}"`:`fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"`}/></svg>`};
+const BADGES=[
+{id:'erste',n:'Erste Schicht',d:'Eine Schicht komplett abgeschlossen.',s:'helm'},
+{id:'drei',n:'Drei Helme',d:'Eine Schicht mit mindestens 85 % der Punkte.',s:'helm'},
+{id:'perfekt',n:'Volle Punktzahl',d:'1.500 von 1.500 Punkten in einer Schicht.',s:'star'},
+{id:'rund',n:'Rund um die Uhr',d:'Früh-, Spät- und Nachtschicht abgeschlossen.',s:'moon'},
+{id:'ohne',n:'Ohne Spickzettel',d:'Eine Schicht ohne Formel-Tipp beendet.',s:'doc'},
+{id:'sort',n:'Sortier-Profi',d:'200 Punkte in einer Runde Sortier-Blitz.',s:'clock'},
+{id:'fehlerfrei',n:'Fehlerfrei sortiert',d:'Mindestens 15 Antworten im Sortier-Blitz, alle richtig.',s:'check'},
+{id:'duell8',n:'Energie-Gespür',d:'Mindestens 8 von 10 im Energie-Duell.',s:'bars'},
+{id:'duell10',n:'Volltreffer',d:'10 von 10 im Energie-Duell.',s:'star'},
+{id:'mem',n:'Gutes Gedächtnis',d:'Formel-Memory in höchstens 14 Zügen gelöst.',s:'cards'},
+{id:'serie',n:'Rechenserie',d:'5 Rechenaufgaben hintereinander richtig.',s:'sum'},
+{id:'umsteller',n:'Umstell-Profi',d:'10 Aufgaben der Stufe „Fortgeschritten“ gelöst.',s:'sum'},
+{id:'forscher',n:'Forscher',d:'Alle vier Simulationen ausprobiert.',s:'wave'}
+];
+const got=()=>Array.isArray(store.badges)?store.badges:(store.badges=[]);
+function renderBadges(){const g=got();$('#bCnt').textContent=`${g.length}/${BADGES.length}`;$('#bBig').textContent=g.length;$('#bGrid').innerHTML=BADGES.map(b=>{const on=g.includes(b.id);return `<div class="bd${on?' on':''}">${plq(b.s,on)}<div><b>${b.n}</b><p>${b.d}</p><span class="kick">${on?'Freigeschaltet':'Noch offen'}</span></div></div>`}).join('')}
+let tq=[],toastT=0;
+function showToast(){const b=tq[0],t=$('#toast');if(!b){t.hidden=true;return}t.innerHTML=`${plq(b.s,true)}<div><span>Abzeichen freigeschaltet</span><b>${b.n}</b></div>`;t.hidden=false;t.classList.remove('in');void t.offsetWidth;t.classList.add('in');clearTimeout(toastT);toastT=setTimeout(()=>{tq.shift();showToast()},3200)}
+function unlock(id){const g=got();if(g.includes(id))return;g.push(id);save();renderBadges();tq.push(BADGES.find(x=>x.id===id));if(tq.length===1)showToast();snd('win')}
+$('#toast').addEventListener('click',()=>{clearTimeout(toastT);tq.shift();showToast()});
+
+/* ---------- Schicht: Stationen und Aufgaben ---------- */
+const STATIONS=[
+{n:'Radlader',ort:'Am Haufwerk vor der Abbauwand',t:[
+{y:'mc',q:'Der Radlader hat seine volle Schaufel auf 4 m Höhe angehoben und hält sie still über der Mulde. Welche Energie hat die Ladung gegenüber dem Boden gespeichert?',o:['Potenzielle Energie (Lageenergie)','Kinetische Energie (Bewegungsenergie)','Federenergie (Spannenergie)','Gar keine, weil sie stillsteht'],a:0,ex:'Eine angehobene Masse hat Lageenergie: E<sub>pot</sub> = m · g · h. Kinetische Energie hätte die Ladung nur, wenn sie sich bewegt. Stillstand heißt nicht „keine Energie“: Kippt der Fahrer die Schaufel, wird die Lageenergie beim Fallen zu Bewegungsenergie.'},
+{y:'calc',q:'Die Schaufel fasst 3 t Kies. Der Hubarm hebt die Ladung um 3,5 m an. Wie viel potenzielle Energie gewinnt die Ladung?',giv:['m = 3 t','h = 3,5 m','g = 9,81 m/s²'],a:103.005,u:'kJ',f:'E<sub>pot</sub> = m · g · h',tip:'Tonnen in Kilogramm umrechnen: 1 t = 1.000 kg. Das Ergebnis in Joule durch 1.000 teilen ergibt kJ.',sol:['m = 3 t = 3.000 kg','E<sub>pot</sub> = m · g · h = 3.000 kg · 9,81 m/s² · 3,5 m','E<sub>pot</sub> = 103.005 J ≈ <b>103 kJ</b>']},
+{y:'calc',q:'Der leere Radlader (18 t) fährt mit 18 km/h zurück zum Haufwerk. Wie groß ist seine kinetische Energie?',giv:['m = 18 t','v = 18 km/h'],a:225,u:'kJ',f:'E<sub>kin</sub> = ½ · m · v²',tip:'Erst km/h in m/s umrechnen: durch 3,6 teilen. Dann die Masse in kg einsetzen.',sol:['v = 18 km/h : 3,6 = 5 m/s; m = 18.000 kg','E<sub>kin</sub> = ½ · 18.000 kg · (5 m/s)² = ½ · 18.000 kg · 25 m²/s²','E<sub>kin</sub> = 225.000 J = <b>225 kJ</b>']},
+{y:'mc',q:'Der Radlader senkt die volle Schaufel langsam von 4 m auf 1 m Höhe ab. Was passiert mit der potenziellen Energie der Ladung?',o:['Sie sinkt auf ein Viertel – die Hydraulik bremst die Last und wandelt die Differenz in Wärme im Öl um','Sie bleibt gleich, weil die Masse gleich bleibt','Sie wird als Federenergie in den Reifen gespeichert','Sie steigt, weil die Ladung näher am Boden ist'],a:0,ex:'E<sub>pot</sub> = m · g · h wächst und fällt mit der Höhe: Bei 1 m statt 4 m bleibt nur ein Viertel übrig. Weil die Schaufel langsam sinkt, entsteht kaum Bewegungsenergie – die Hydraulik drosselt das Öl, und die Energie wird zu Wärme.'},
+{y:'calc',q:'Der Radlader wiegt leer 20 t und hat 4 t Kies in der Schaufel. Er fährt mit 12 km/h zum Brecher. Wie groß ist die kinetische Energie von Radlader und Ladung zusammen?',giv:['m<sub>Radlader</sub> = 20 t','m<sub>Ladung</sub> = 4 t','v = 12 km/h'],a:133.333,u:'kJ',f:'E<sub>kin</sub> = ½ · m · v²',tip:'Massen addieren: 24 t = 24.000 kg. Dann 12 km/h : 3,6 ≈ 3,33 m/s.',sol:['m = 20 t + 4 t = 24 t = 24.000 kg; v = 12 km/h : 3,6 ≈ 3,33 m/s','E<sub>kin</sub> = ½ · 24.000 kg · (3,33 m/s)²','E<sub>kin</sub> ≈ 133.333 J ≈ <b>133 kJ</b>']}
+]},
+{n:'Muldenkipper',ort:'Auf der Werksstraße und der Rampe',t:[
+{y:'mc',q:'Ein beladener Muldenkipper fährt auf der Werksstraße statt 20 km/h jetzt 40 km/h. Wie ändert sich seine kinetische Energie?',o:['Sie vervierfacht sich','Sie verdoppelt sich','Sie bleibt gleich','Sie halbiert sich'],a:0,ex:'Die Geschwindigkeit geht im Quadrat ein: E<sub>kin</sub> = ½ · m · v². Doppelte Geschwindigkeit ergibt 2² = 4-fache Energie. Die Bremsen müssen viermal so viel Energie abbauen, und der Bremsweg wird etwa viermal so lang – deshalb gelten im Werk Tempolimits.'},
+{y:'calc',q:'Der Muldenkipper wiegt beladen 60 t und fährt mit 36 km/h. Berechne seine kinetische Energie.',giv:['m = 60 t','v = 36 km/h'],a:3000,u:'kJ',f:'E<sub>kin</sub> = ½ · m · v²',tip:'36 km/h : 3,6 = 10 m/s. Masse in kg einsetzen.',sol:['v = 36 km/h : 3,6 = 10 m/s; m = 60.000 kg','E<sub>kin</sub> = ½ · 60.000 kg · (10 m/s)²','E<sub>kin</sub> = 3.000.000 J = <b>3.000 kJ</b> (= 3 MJ)']},
+{y:'calc',q:'Der beladene Muldenkipper (50 t) fährt mit gleichbleibender Geschwindigkeit eine Rampe hinunter und verliert dabei 20 m Höhe. Wie viel Energie müssen Bremse und Retarder in Wärme umwandeln?',giv:['m = 50 t','h = 20 m','g = 9,81 m/s²'],a:9810,u:'kJ',f:'E<sub>pot</sub> = m · g · h',tip:'Die Geschwindigkeit ändert sich nicht, die kinetische Energie also auch nicht. Welche Energie nimmt ab?',sol:['Bei konstanter Geschwindigkeit bleibt E<sub>kin</sub> gleich. Die abgebaute Lageenergie wird vollständig zu Wärme.','E = m · g · h = 50.000 kg · 9,81 m/s² · 20 m','E = 9.810.000 J = <b>9.810 kJ</b> (≈ 9,8 MJ)'],ex:'Energie geht nicht verloren, sie wird umgewandelt. Darum werden Bremsen auf langen Gefällestrecken heiß – Motorbremse und Retarder entlasten sie.'},
+{y:'calc',q:'Leer wiegt der Muldenkipper 30 t, beladen 70 t. Um wie viel ist seine kinetische Energie bei 30 km/h beladen größer als leer?',giv:['m<sub>leer</sub> = 30 t','m<sub>beladen</sub> = 70 t','v = 30 km/h'],a:1388.889,u:'kJ',f:'ΔE<sub>kin</sub> = ½ · Δm · v²',tip:'Die Geschwindigkeit ist gleich – es zählt nur der Massenunterschied von 40 t.',sol:['Δm = 70 t − 30 t = 40 t = 40.000 kg; v = 30 km/h : 3,6 ≈ 8,33 m/s','ΔE<sub>kin</sub> = ½ · 40.000 kg · (8,33 m/s)²','ΔE<sub>kin</sub> ≈ 1.388.889 J ≈ <b>1.389 kJ</b>'],ex:'Die Masse geht nur einfach ein: Mehr als doppelte Masse heißt mehr als doppelte Energie – und ein entsprechend längerer Bremsweg.'},
+{y:'mc',q:'Der Muldenkipper fährt mit gleichbleibender Geschwindigkeit die Rampe aus dem Steinbruch hinauf. Was passiert mit seiner Energie?',o:['Die potenzielle Energie steigt, die kinetische bleibt gleich – der Motor liefert die Energie','Die kinetische Energie steigt, die potenzielle bleibt gleich','Beide Energien bleiben gleich','Die potenzielle Energie sinkt, weil er bergauf fährt'],a:0,ex:'Konstante Geschwindigkeit heißt konstante E<sub>kin</sub>. Mit jedem Meter Höhe wächst aber E<sub>pot</sub> = m · g · h. Diese Energie kommt aus dem Diesel – darum braucht der beladene Kipper bergauf so viel Kraftstoff.'}
+]},
+{n:'Brecher',ort:'An der Aufgabe des Vorbrechers',t:[
+{y:'mc',q:'Ein Steinblock fällt vom Radlader in den Aufgabetrichter des Backenbrechers. Welche Umwandlung findet während des Falls statt?',o:['Potenzielle Energie → kinetische Energie','Kinetische Energie → potenzielle Energie','Federenergie → potenzielle Energie','Es findet keine Umwandlung statt'],a:0,ex:'Oben hat der Stein Lageenergie. Beim Fallen nimmt die Höhe ab und die Geschwindigkeit zu: E<sub>pot</sub> wird zu E<sub>kin</sub>. Direkt vor dem Aufprall ist fast alles Bewegungsenergie. Beim Aufprall wird sie zu Verformung, Schall und Wärme – der Trichter verschleißt.'},
+{y:'calc',q:'Ein Stein fällt 2,5 m tief in den Aufgabetrichter. Mit welcher Geschwindigkeit trifft er auf? Luftwiderstand vernachlässigen.',giv:['h = 2,5 m','g = 9,81 m/s²'],a:7.0036,u:'m/s',f:'v = √(2 · g · h)',tip:'Setze E<sub>pot</sub> = E<sub>kin</sub> und stelle nach v um. Die Masse brauchst du nicht – sie kürzt sich heraus.',sol:['Energieerhaltung: m · g · h = ½ · m · v²  ⇒  v = √(2 · g · h)','v = √(2 · 9,81 m/s² · 2,5 m) = √(49,05 m²/s²)','v ≈ <b>7,0 m/s</b> (≈ 25 km/h)']},
+{y:'mc',q:'Im Prallbrecher schleudert ein schnell drehender Rotor mit Schlagleisten das Gestein gegen Prallplatten. Die Umfangsgeschwindigkeit steigt von 30 m/s auf 45 m/s. Wie ändert sich die Bewegungsenergie der Schlagleisten?',o:['Sie steigt auf das 2,25-Fache','Sie steigt auf das 1,5-Fache','Sie steigt auf das 3-Fache','Sie bleibt gleich'],a:0,ex:'(45 : 30)² = 1,5² = 2,25. Mehr Rotorgeschwindigkeit heißt deutlich mehr Bewegungsenergie: Das Produkt wird feiner, aber Schlagleisten und Prallplatten verschleißen schneller.'},
+{y:'calc',q:'Eine Schlagleiste im Rotor des Prallbrechers hat eine Masse von 45 kg und bewegt sich mit 35 m/s. Wie groß ist ihre kinetische Energie?',giv:['m = 45 kg','v = 35 m/s'],a:27.5625,u:'kJ',f:'E<sub>kin</sub> = ½ · m · v²',tip:'Die Geschwindigkeit ist schon in m/s angegeben. Das Ergebnis in J durch 1.000 teilen.',sol:['E<sub>kin</sub> = ½ · 45 kg · (35 m/s)² = ½ · 45 kg · 1.225 m²/s²','E<sub>kin</sub> = 27.562,5 J ≈ <b>27,6 kJ</b>'],ex:'So viel Energie hat ein 20-t-Radlader bei rund 6 km/h – gebündelt in einem einzigen Bauteil. Darum muss der Rotor vor Arbeiten stillstehen und gegen Wiedereinschalten gesichert sein.'},
+{y:'mc',q:'Der Backenbrecher hat seitlich große Schwungräder. Wozu dienen sie?',o:['Sie speichern Bewegungsenergie und geben sie ab, wenn ein harter Stein gebrochen wird – Lastspitzen werden ausgeglichen','Sie heben das Gestein an und erhöhen so seine Lageenergie','Sie spannen die Zugstangenfeder','Sie kühlen den Antriebsmotor'],a:0,ex:'Ein Schwungrad ist ein Speicher für Bewegungsenergie. Beim Brechen eines harten Brockens braucht die Schwinge kurz sehr viel Energie: Das Schwungrad wird dabei etwas langsamer und gibt Energie ab. Der Motor muss so nicht für jede Lastspitze ausgelegt sein.'}
+]},
+{n:'Schwingsieb',ort:'In der Siebanlage',t:[
+{y:'mc',q:'Der Siebkasten des Kreisschwingsiebs ruht auf Schraubenfedern. Welche Energie speichert eine Feder, wenn der Siebkasten sie zusammendrückt?',o:['Federenergie (Spannenergie)','Potenzielle Lageenergie','Kinetische Energie','Gar keine'],a:0,ex:'Eine elastisch verformte Feder speichert Spannenergie: E<sub>F</sub> = ½ · D · s². Beim Entspannen gibt sie die Energie wieder ab und schiebt den Siebkasten zurück. So schwingt das Sieb, und die Federn halten die Schwingungen vom Stahlbau fern.'},
+{y:'calc',q:'Eine Siebfeder hat die Federkonstante D = 80 N/mm. Im Betrieb wird sie um 25 mm zusammengedrückt. Wie viel Spannenergie speichert sie?',giv:['D = 80 N/mm','s = 25 mm'],a:25,u:'J',f:'E<sub>F</sub> = ½ · D · s²',tip:'Rechne in N/m und m um: 80 N/mm = 80.000 N/m, 25 mm = 0,025 m. Oder in N/mm und mm rechnen und das Ergebnis (N·mm) durch 1.000 teilen.',sol:['D = 80 N/mm = 80.000 N/m; s = 25 mm = 0,025 m','E<sub>F</sub> = ½ · 80.000 N/m · (0,025 m)² = ½ · 80.000 N/m · 0,000625 m²','E<sub>F</sub> = <b>25 J</b>']},
+{y:'mc',q:'Eine Siebfeder (80 N/mm) wird statt um 25 mm jetzt um 50 mm zusammengedrückt. Was passiert?',o:['Die Spannenergie vervierfacht sich, die Federkraft verdoppelt sich','Spannenergie und Federkraft verdoppeln sich','Die Spannenergie verdoppelt sich, die Kraft bleibt gleich','Spannenergie und Federkraft vervierfachen sich'],a:0,ex:'Die Kraft wächst linear mit dem Federweg (F = D · s): doppelter Weg, doppelte Kraft. Die Energie wächst mit dem Quadrat (E<sub>F</sub> = ½ · D · s²): 2² = 4-fach, also 100 J statt 25 J.'},
+{y:'calc',q:'Auf einer Siebfeder lastet eine Gewichtskraft von 4.000 N. Dabei federt sie 20 mm ein. Wie groß ist ihre Federkonstante?',giv:['F = 4.000 N','s = 20 mm'],a:200,u:'N/mm',f:'D = F : s',tip:'Aus F = D · s folgt D = F : s.',sol:['F = D · s  ⇒  D = F : s','D = 4.000 N : 20 mm','D = <b>200 N/mm</b> (= 200.000 N/m)'],ex:'Mit D kannst du dann die Spannenergie berechnen: ½ · 200 N/mm · (20 mm)² = 40.000 N · mm = 40 J.'},
+{y:'calc',q:'Der Siebkasten (1.200 kg) schwingt auf seinen Federn. Beim Durchgang durch die Ruhelage hat er seine größte Geschwindigkeit von 0,6 m/s. Wie groß ist dort seine kinetische Energie?',giv:['m = 1.200 kg','v = 0,6 m/s'],a:216,u:'J',f:'E<sub>kin</sub> = ½ · m · v²',tip:'Einfach einsetzen – die Einheiten passen schon.',sol:['E<sub>kin</sub> = ½ · 1.200 kg · (0,6 m/s)² = ½ · 1.200 kg · 0,36 m²/s²','E<sub>kin</sub> = <b>216 J</b>'],ex:'In den Umkehrpunkten steht der Kasten kurz still: Dann steckt diese Energie als Spannenergie in den Federn. Beim Schwingen wandelt sie sich ständig hin und her – schau es dir im Simulator unter „Schwingung“ an.'}
+]},
+{n:'Becherwerk & Silo',ort:'Am Splittsilo',t:[
+{y:'calc',q:'Das Becherwerk fördert 50 t Splitt bis über das Silo. Die Einlaufschurre liegt 15 m über dem Boden. Welche potenzielle Energie hat der Antrieb dem Splitt mindestens zugeführt?',giv:['m = 50 t','h = 15 m','g = 9,81 m/s²'],a:7357.5,u:'kJ',f:'E<sub>pot</sub> = m · g · h',tip:'Masse in kg einsetzen, Ergebnis in J durch 1.000 teilen.',sol:['E<sub>pot</sub> = m · g · h = 50.000 kg · 9,81 m/s² · 15 m','E<sub>pot</sub> = 7.357.500 J ≈ <b>7.358 kJ</b> (≈ 7,4 MJ)','„Mindestens“, weil der Antrieb zusätzlich Reibung in Lagern, Kette oder Gurt überwinden muss.']},
+{y:'calc',q:'Das Silo ist fast leer. Ein Stein mit 2 kg fällt von der Schurre 6 m tief bis zum Siloboden. Wie groß ist seine kinetische Energie kurz vor dem Aufprall?',giv:['m = 2 kg','h = 6 m','g = 9,81 m/s²'],a:117.72,u:'J',f:'E<sub>kin, unten</sub> = E<sub>pot, oben</sub> = m · g · h',tip:'Ohne Luftwiderstand wird die gesamte Lageenergie zu Bewegungsenergie.',sol:['Energieerhaltung: E<sub>kin</sub> unten = E<sub>pot</sub> oben','E<sub>kin</sub> = m · g · h = 2 kg · 9,81 m/s² · 6 m','E<sub>kin</sub> = <b>117,72 J</b> ≈ 118 J']},
+{y:'mc',q:'Warum baut man in hohe Silos Kaskaden oder Steinkästen ein, statt das Material frei fallen zu lassen?',o:['Sie teilen die Fallhöhe auf, und das Material fällt auf ein Materialpolster: weniger Aufprallenergie, weniger Verschleiß und Kornzertrümmerung','Sie erhöhen die potenzielle Energie des Materials','Sie speichern die Fallenergie als Federenergie für später','Damit das Material schneller fällt und das Silo schneller voll ist'],a:0,ex:'Die Aufprallenergie ist E<sub>kin</sub> = m · g · h. Wird die Fallhöhe auf mehrere kurze Stufen aufgeteilt, prallt jedes Korn mit viel weniger Energie auf – und zwar auf anderes Material statt auf die Silowand. Das schont Silo und Körnung.'},
+{y:'calc',q:'Ein Becherwerk hebt pro Stunde 120 t Splitt auf 25 m Höhe. Wie viel Energie muss es dafür pro Stunde mindestens aufbringen?',giv:['m = 120 t','h = 25 m','g = 9,81 m/s²'],a:29.43,u:'MJ',f:'E<sub>pot</sub> = m · g · h',tip:'1 MJ = 1.000.000 J.',sol:['E<sub>pot</sub> = 120.000 kg · 9,81 m/s² · 25 m','E<sub>pot</sub> = 29.430.000 J ≈ <b>29,4 MJ</b> pro Stunde','Verteilt auf 3.600 s ist das eine Hubleistung von rund 8,2 kW – ohne Reibungsverluste.']},
+{y:'mc',q:'Im Silo hat sich über dem Auslauf eine Materialbrücke gebildet. Warum ist es lebensgefährlich, sie von unten oder von innen zu lösen?',o:['Das Material darüber hat große Lageenergie, die beim Einsturz schlagartig zu Bewegungsenergie wird','Die Brücke speichert Federenergie, die explosionsartig frei wird','Ruhendes Material hat keine Energie – gefährlich ist nur der Staub','Weil die kinetische Energie im Stillstand am größten ist'],a:0,ex:'Viele Tonnen Material in der Höhe bedeuten sehr viel E<sub>pot</sub>. Bricht die Brücke, wird sie in Sekundenbruchteilen zu E<sub>kin</sub> – wer darunter oder im Silo steht, wird verschüttet. Brücken nur von außen mit dafür vorgesehenen Einrichtungen lösen; Silos nur mit schriftlicher Erlaubnis, Anseilschutz und Sicherungsposten befahren.'}
+]}
+];
+const POOL=[];STATIONS.forEach((s,si)=>s.t.forEach((t,pi)=>POOL.push({...t,si,pi})));
+const DEF=POOL.map((t,i)=>t.pi<3?i:-1).filter(i=>i>=0);
+const SHIFT=['Frühschicht','Spätschicht','Nachtschicht'];
+let TASKS=[];
+function buildShift(ids){TASKS=ids.map(id=>({...POOL[id],id}));const c={};TASKS.forEach(t=>{c[t.si]=(c[t.si]??-1)+1;t.ti=c[t.si]})}
+function newIds(prev){const ids=[];STATIONS.forEach((s,si)=>{const c=shuffle(POOL.map((t,i)=>t.si===si?i:-1).filter(i=>i>=0));c.sort((a,b)=>(prev.includes(a)?1:0)-(prev.includes(b)?1:0));const p=c.slice(0,3);for(const y of ['mc','calc'])if(!p.some(i=>POOL[i].y===y)){const alt=c.find(i=>POOL[i].y===y&&!p.includes(i));if(alt!==undefined)p[2]=alt}ids.push(...p)});return ids}
+buildShift(DEF);
+const MAX=1500;
+
+const errHint=(v,a)=>{
+ if(near(v*1000,a)||near(v/1000,a))return 'Deine Zahl ist um den Faktor 1.000 daneben. Prüfe die Einheiten: t ↔ kg, mm ↔ m, J ↔ kJ.';
+ if(near(v*12.96,a)||near(v/12.96,a))return 'Faktor 12,96 (= 3,6²) daneben – rechne die Geschwindigkeit vor dem Quadrieren in m/s um.';
+ if(near(v*3.6,a)||near(v/3.6,a))return 'Faktor 3,6 daneben – hast du km/h und m/s verwechselt?';
+ if(near(v*2,a)||near(v/2,a))return 'Faktor 2 daneben – hast du das ½ vergessen oder doppelt genommen?';
+ if(near(v*G,a)||near(v/G,a))return 'Faktor 9,81 daneben – fehlt g, oder ist es einmal zu viel drin?';
+ if(v>0&&(near(v*v,a)||near(Math.sqrt(v),a)))return 'Prüfe das Quadrat bzw. die Wurzel.';
+ return 'Noch nicht richtig. Prüfe Formel, Einheiten und Rechnung.';
+};
+
+let st={mode:'schicht',i:0,res:TASKS.map(()=>null),hint:{},tries:{},ord:{},ids:DEF.slice(),n:0};
+const total=()=>st.res.reduce((s,r)=>s+(r?r.p:0),0);
+const idxOf=si=>TASKS.map((t,i)=>t.si===si?i:-1).filter(i=>i>=0);
+const persist=()=>{store.story={i:st.i,res:st.res,hint:st.hint,tries:st.tries,ids:st.ids,n:st.n};save()};
+const helm=on=>`<svg viewBox="0 0 48 32" aria-hidden="true"><path d="M9 25a15 15 0 0 1 30 0z" fill="${on?'#f2b600':'none'}" stroke="${on?'#1c1e20':'currentColor'}" stroke-width="2"/><path d="M4 25h40v4H4z" fill="${on?'#f2b600':'none'}" stroke="${on?'#1c1e20':'currentColor'}" stroke-width="2"/><path d="M24 10v15" stroke="${on?'#1c1e20':'currentColor'}" stroke-width="2"/></svg>`;
+
+function renderMarkers(){$$('.mk').forEach(b=>{const si=+b.dataset.s,done=idxOf(si).every(i=>st.res[i]);b.classList.toggle('done',done);b.classList.toggle('cur',st.i<TASKS.length&&TASKS[st.i].si===si);b.querySelector('i').textContent=done?'✓':String(si+1)})}
+function renderProg(){
+ $('#prog').innerHTML=STATIONS.map((s,si)=>{const ix=idxOf(si),p=ix.reduce((a,i)=>a+(st.res[i]?st.res[i].p:0),0);return `<li><button data-s="${si}"><span class="no">${si+1}</span><span>${s.n}</span><span class="dots">${ix.map(i=>`<i class="${st.res[i]?(st.res[i].ok?'y':'n'):''}"></i>`).join('')}</span><span class="pt">${p}</span></button></li>`}).join('');
+ $('#sPts').textContent=fmt(total(),0);$('#hPts').textContent=fmt(total(),0);
+ $('#hBest').textContent=store.best!=null?fmt(store.best,0):'–';
+}
+function renderStory(){$('#shName').textContent=SHIFT[st.n%3];renderMarkers();renderProg();if(st.i>=TASKS.length)renderReport();else renderTask()}
+function nextIndex(){for(let k=1;k<=TASKS.length;k++){const j=(st.i+k)%TASKS.length;if(!st.res[j])return j}return -1}
+
+function renderTask(){
+ const i=st.i,t=TASKS[i],s=STATIONS[t.si];
+ let h=`<p class="kick">Station ${t.si+1} von 5 · Aufgabe ${t.ti+1} von 3</p><h2>${s.n}: ${s.ort}</h2><p class="q">${t.q}</p>`;
+ if(t.giv)h+=`<ul class="giv">${t.giv.map(g=>`<li>${g}</li>`).join('')}</ul>`;
+ if(t.y==='mc'){if(!st.ord[i])st.ord[i]=shuffle(t.o.map((_,k)=>k));h+=`<div class="opts">${st.ord[i].map(k=>`<button class="opt" data-k="${k}">${t.o[k]}</button>`).join('')}</div>`}
+ else h+=`<div class="ansrow"><label class="sr" for="ans">Ergebnis in ${t.u}</label><input id="ans" inputmode="decimal" autocomplete="off" placeholder="Ergebnis"><span class="unit">${t.u}</span><button class="btn pri" id="chk">Prüfen</button><button class="btn ghost" id="tip">Formel-Tipp</button></div><div id="tipbox"></div>`;
+ h+='<div id="fb"></div>';
+ $('#task').innerHTML=h;
+ if(t.y!=='mc'&&st.hint[i])showTip(true);
+ if(st.res[i])showRes(false);
+}
+function showTip(silent){
+ const i=st.i,t=TASKS[i];if(!silent&&!st.res[i]){st.hint[i]=true;persist()}
+ $('#tipbox').innerHTML=`<div class="tipb"><span class="f">${t.f}</span><p>${t.tip||''}</p>${st.res[i]?'':'<p class="kick">Mit Tipp gibt es 25 Punkte weniger.</p>'}</div>`;
+ const b=$('#tip');if(b)b.disabled=true;
+}
+function showRes(focus){
+ const i=st.i,t=TASKS[i],r=st.res[i],last=nextIndex()===-1;
+ let h=`<div class="fb ${r.ok?'ok':'no'}"><h3>${r.ok?'Richtig!':'Leider nicht richtig.'}<span>+${r.p} Punkte</span></h3>`;
+ if(t.y==='mc'){$$('#task .opt').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(k===t.a)b.classList.add('ok');else if(k===r.pick)b.classList.add('no')});h+=`<p>${t.ex}</p>`}
+ else{const inp=$('#ans');inp.value=r.val??'';inp.disabled=true;$('#chk').disabled=true;const tb=$('#tip');if(tb)tb.disabled=true;h+=`<p class="kick">Lösungsweg</p><ol class="sol">${t.sol.map(x=>`<li>${x}</li>`).join('')}</ol>${t.ex?`<p>${t.ex}</p>`:''}`}
+ h+=`<button class="btn pri" id="next">${last?'Zum Schichtbericht':'Weiter'}</button></div>`;
+ $('#fb').innerHTML=h;
+ if(focus)$('#next').focus({preventScroll:true});
+}
+function after(){snd(st.res[st.i].ok?'ok':'no');persist();renderMarkers();renderProg();showRes(true)}
+function checkStory(){
+ const i=st.i,t=TASKS[i],inp=$('#ans'),v=parseNum(inp.value);
+ if(!isFinite(v)){$('#fb').innerHTML='<div class="fb no"><p>Bitte gib eine Zahl ein, zum Beispiel 103 oder 7,0.</p></div>';inp.focus();return}
+ st.tries[i]=(st.tries[i]||0)+1;
+ if(near(v,t.a)){let p=st.tries[i]===1?100:50;if(st.hint[i])p-=25;st.res[i]={p:Math.max(0,p),ok:true,val:inp.value}}
+ else if(st.tries[i]<2){snd('no');$('#fb').innerHTML=`<div class="fb no"><h3>Noch nicht.</h3><p>${errHint(v,t.a)}</p><p class="kick">Ein Versuch bleibt – dann gibt es noch 50 Punkte.</p></div>`;inp.select();persist();return}
+ else st.res[i]={p:0,ok:false,val:inp.value};
+ after();
+}
+function renderReport(){
+ const p=total(),pct=p/MAX,n=pct>=.85?3:pct>=.6?2:pct>=.3?1:0;
+ if(store.best==null||p>store.best){store.best=p;save()}
+ renderProg();
+ const msg=['Das war noch nichts. Nimm dir die Formelkarte vor und versuch es noch einmal.','Ausbaufähig. Schau dir die Formelkarte an und trainiere im Rechentraining.','Gute Schicht! Schau dir die Lösungswege der falschen Aufgaben noch einmal an.','Starke Schicht! Du hast die mechanische Energie im Griff.'][n];
+ const wrong=TASKS.map((t,i)=>i).filter(i=>st.res[i]&&!st.res[i].ok);
+ $('#task').innerHTML=`<p class="kick">${SHIFT[st.n%3]} beendet</p><h2>Schichtbericht</h2><div class="helms">${[0,1,2].map(k=>helm(k<n)).join('')}</div><p class="big"><b>${fmt(p,0)}</b>von ${fmt(MAX,0)} Punkten</p><p>${msg}</p>
+ <div class="rows">${STATIONS.map((s,si)=>{const sp=idxOf(si).reduce((a,i)=>a+(st.res[i]?st.res[i].p:0),0);return `<div class="r"><span>${s.n}</span><div class="track"><i style="width:${sp/3}%;background:var(--acc)"></i></div><b>${sp}</b></div>`}).join('')}</div>
+ ${wrong.length?`<p class="kick">Diese Aufgaben lohnen einen zweiten Blick:</p><div class="rev">${wrong.map(i=>`<button class="btn ghost" data-rev="${i}">${STATIONS[TASKS[i].si].n}, Aufgabe ${TASKS[i].ti+1}</button>`).join('')}</div>`:''}
+ <div class="ansrow"><button class="btn pri" id="again">${SHIFT[(st.n+1)%3]} starten</button><button class="btn ghost" data-go="rechnen">Weiter im Rechentraining</button></div>
+ <div class="share"><label for="nm" class="kick">Ergebnis für deine Ausbilderin oder deinen Ausbilder</label><div class="ansrow"><input id="nm" autocomplete="name" placeholder="Dein Name"><button class="btn ghost" id="copy">Ergebnis kopieren</button></div><p id="cpMsg" class="kick" aria-live="polite"></p></div>`;
+ $('#nm').value=typeof store.name==='string'?store.name:'';
+ unlock('erste');if(n===3)unlock('drei');if(p===MAX)unlock('perfekt');if(!Object.keys(st.hint).length)unlock('ohne');
+ const sd=Array.isArray(store.sd)?store.sd:(store.sd=[]);if(!sd.includes(st.n%3)){sd.push(st.n%3);save()}if(sd.length>=3)unlock('rund');
+}
+function reportText(){
+ const p=total(),q=p/MAX,n=q>=.85?3:q>=.6?2:q>=.3?1:0,name=$('#nm').value.trim();store.name=name;save();
+ return [`Energie im Kieswerk – ${SHIFT[st.n%3]}`,name?`Name: ${name}`:'',`Datum: ${new Date().toLocaleDateString('de-DE')}`,`Punkte: ${fmt(p,0)} von ${fmt(MAX,0)} (${Math.round(q*100)} %), ${n} von 3 Helmen`,`Richtig gelöst: ${st.res.filter(r=>r&&r.ok).length} von ${TASKS.length} Aufgaben`,STATIONS.map((s,si)=>`${s.n}: ${idxOf(si).reduce((a,i)=>a+(st.res[i]?st.res[i].p:0),0)}`).join(' · ')].filter(Boolean).join('\n');
+}
+function copyReport(){
+ const txt=reportText(),msg=$('#cpMsg');
+ const fail=()=>{msg.textContent='Automatisch kopieren ging nicht – markiere den Text und kopiere ihn selbst.';const ta=document.createElement('textarea');ta.rows=6;ta.readOnly=true;ta.value=txt;msg.appendChild(ta);ta.select()};
+ try{navigator.clipboard.writeText(txt).then(()=>{msg.textContent='Kopiert! Du kannst das Ergebnis jetzt in eine Nachricht oder ins Lernportal einfügen.'},fail)}catch(e){fail()}
+}
+function resetStory(){st.n=(st.n||0)+1;st.ids=newIds(st.ids);buildShift(st.ids);st.i=0;st.res=TASKS.map(()=>null);st.hint={};st.tries={};st.ord={};persist();renderStory()}
+function jump(si){const ix=idxOf(si);const f=ix.find(i=>!st.res[i]);st.i=f!==undefined?f:ix[0];persist();renderStory();$('#task').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
+
+$('#task').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const i=st.i;
+ if(b.classList.contains('opt')&&!st.res[i]){const k=+b.dataset.k,ok=k===TASKS[i].a;st.res[i]={p:ok?100:0,ok,pick:k};after()}
+ else if(b.id==='chk')checkStory();
+ else if(b.id==='tip')showTip(false);
+ else if(b.id==='next'){const j=nextIndex();st.i=j===-1?TASKS.length:j;persist();renderStory();$('#task').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
+ else if(b.id==='again')resetStory();
+ else if(b.id==='copy')copyReport();
+ else if(b.dataset.rev){st.i=+b.dataset.rev;renderStory()}
+ else if(b.dataset.go)go(b.dataset.go);
+});
+$('#task').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ans'){e.preventDefault();checkStory()}});
+$('#prog').addEventListener('click',e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.s)});
+$$('.mk').forEach(b=>b.addEventListener('click',()=>jump(+b.dataset.s)));
+let armed=0;
+$('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(armed&&Date.now()-armed<4000){armed=0;b.textContent='Neue Schicht starten';resetStory()}else{armed=Date.now();b.textContent='Wirklich? Fortschritt geht verloren – nochmal tippen';setTimeout(()=>{if(armed&&Date.now()-armed>=4000){armed=0;b.textContent='Neue Schicht starten'}},4100)}});
+
+/* ---------- Sortier-Blitz ---------- */
+const SORT=[
+['Ein Muldenkipper fährt mit 30 km/h über die Werksstraße.',0,'Er bewegt sich – das ist Bewegungsenergie.'],
+['Das Förderband transportiert Splitt mit 2 m/s.',0,'Gurt und Splitt sind in Bewegung.'],
+['Der Rotor des Prallbrechers dreht mit voller Drehzahl.',0,'Drehende Massen haben Bewegungs-, genauer Rotationsenergie.'],
+['Das Schwungrad des Backenbrechers läuft.',0,'Das Schwungrad speichert Bewegungsenergie und gleicht Lastspitzen aus.'],
+['Ein Stein kurz vor dem Aufprall im Brechertrichter.',0,'Die Höhe ist fast null, die Geschwindigkeit maximal.'],
+['Der Radlader fährt beladen zur Aufgabe.',0,'Ein fahrendes Fahrzeug hat Bewegungsenergie.'],
+['Die Mahlkugeln der Kugelmühle prallen auf das Mahlgut.',0,'Die Kugeln zerkleinern mit ihrer Bewegungsenergie.'],
+['Der Wasserstrahl der Spritzdüsen trifft auf den Kies.',0,'Bewegtes Wasser hat Bewegungsenergie.'],
+['Die volle Radladerschaufel ist angehoben und steht still.',1,'Eine angehobene, ruhende Masse hat Lageenergie.'],
+['Splitt lagert im 25 m hohen Silo.',1,'Material in der Höhe hat Lageenergie.'],
+['Ein Betonfertigteil hängt am Kran in 8 m Höhe.',1,'Eine gehobene Last hat Lageenergie – deshalb nie unter schwebende Lasten treten.'],
+['Ein lockerer Block liegt oben an der Abbauwand.',1,'Er kann abstürzen: gespeicherte Lageenergie.'],
+['Das Spanngewicht der Gewichtsspannstation am Förderband hängt oben.',1,'Das Gewicht spannt den Gurt durch seine Lage im Schwerefeld.'],
+['Die Fallbirne zum Zerschlagen von Knäppern ist hochgezogen.',1,'Oben gehalten hat sie Lageenergie, die beim Fall zur Schlagenergie wird.'],
+['Wasser steht im hoch gelegenen Hochbehälter der Waschanlage.',1,'Wasser in der Höhe hat Lageenergie.'],
+['Die Mulde des Kippers ist ganz hochgekippt und steht still.',1,'Der Schwerpunkt ist angehoben, nichts bewegt sich: Lageenergie.'],
+['Die Schraubenfedern unter dem Schwingsieb sind zusammengedrückt.',2,'Elastisch verformte Federn speichern Spannenergie.'],
+['Die Federspeicherbremse des Lkw ist mit Druckluft gelöst – die Feder ist gespannt.',2,'Druckluft hält die starke Feder gespannt. Fällt der Druck ab, entspannt sie sich und zieht die Bremse an.'],
+['Eine Feder drückt den Gurtabstreifer an die Trommel.',2,'Die vorgespannte Feder speichert Spannenergie.'],
+['Die Zugstangenfeder am Backenbrecher hält die Druckplatte gespannt.',2,'Eine vorgespannte Feder speichert Spannenergie.'],
+['Der Gummipuffer am Endanschlag der Kranbahn wird zusammengedrückt.',2,'Gummi wirkt wie eine Feder: Spannenergie.'],
+['Die Ventilfedern im Dieselmotor des Radladers sind zusammengedrückt.',2,'Eine zusammengedrückte Feder speichert Spannenergie.'],
+['Die Feder im Sicherheitsventil des Druckluftkessels ist vorgespannt.',2,'Die vorgespannte Feder hält das Ventil zu: Spannenergie.'],
+['Der Riemenspanner drückt auf den Keilriemen am Brecherantrieb.',2,'Seine Spannfeder ist zusammengedrückt: Spannenergie.']
+];
+let so={on:false,end:0,score:0,streak:0,n:0,ok:0,deck:[],cur:null,miss:[],raf:0};
+function sortStats(){$('#sScore').textContent=so.score;$('#sStreak').textContent=so.streak;$('#sBest').textContent=store.sortBest!=null?store.sortBest:'–'}
+function sortNext(){if(!so.deck.length)so.deck=shuffle(SORT);so.cur=so.deck.pop();$('#scard').textContent=so.cur[0]}
+function sortTick(){const left=Math.max(0,so.end-performance.now());$('#tbar').style.width=(left/600)+'%';$('#tLeft').textContent=Math.ceil(left/1000)+' s';if(left<=0){sortEnd();return}so.raf=requestAnimationFrame(sortTick)}
+function sortStart(){cancelAnimationFrame(so.raf);so={on:true,end:performance.now()+60000,score:0,streak:0,n:0,ok:0,deck:shuffle(SORT),cur:null,miss:[],raf:0};$('#send').innerHTML='';$('#sfb').textContent='';$('#scard').classList.remove('ok','no');$('#sStart').hidden=true;$$('.bin').forEach(b=>b.disabled=false);sortNext();sortStats();so.raf=requestAnimationFrame(sortTick);$('.bin').focus({preventScroll:true})}
+function sortAns(k){
+ if(!so.on)return;const c=so.cur,ok=k===c[1],sc=$('#scard');so.n++;
+ sc.classList.remove('ok','no');void sc.offsetWidth;sc.classList.add(ok?'ok':'no');snd(ok?'ok':'no');
+ if(ok){so.ok++;so.streak++;const p=10+Math.min(so.streak-1,5)*2;so.score+=p;$('#sfb').innerHTML=`<b style="color:var(--ok)">Richtig, +${p}.</b> ${c[2]}`}
+ else{so.streak=0;so.miss.push(c);$('#sfb').innerHTML=`<b style="color:var(--bad)">Falsch – ${CAT[c[1]]}.</b> ${c[2]}`}
+ sortStats();sortNext();
+}
+function sortEnd(){
+ so.on=false;cancelAnimationFrame(so.raf);$$('.bin').forEach(b=>b.disabled=true);
+ const rec=so.score>0&&(store.sortBest==null||so.score>store.sortBest);if(rec){store.sortBest=so.score;save()}
+ sortStats();$('#tbar').style.width='0%';$('#tLeft').textContent='0 s';
+ const sc=$('#scard');sc.classList.remove('ok','no');sc.textContent=`Zeit um! ${so.score} Punkte`;
+ $('#sfb').textContent=`${so.ok} von ${so.n} richtig${rec?' – neuer Bestwert!':''}`;
+ const miss=[...new Map(so.miss.map(c=>[c[0],c])).values()];
+ $('#send').innerHTML=miss.length?`<p class="kick">Das solltest du dir merken:</p><ul class="miss">${miss.map(c=>`<li><b>${c[0]}</b> → ${CAT[c[1]]}. ${c[2]}</li>`).join('')}</ul>`:(so.n?'<p>Fehlerfrei – stark!</p>':'');
+ const b=$('#sStart');b.hidden=false;b.textContent='Noch eine Runde';
+ if(so.score>=200)unlock('sort');if(so.n>=15&&so.ok===so.n)unlock('fehlerfrei');
+}
+function sortStop(){if(!so.on)return;so.on=false;cancelAnimationFrame(so.raf);$$('.bin').forEach(b=>b.disabled=true);$('#scard').textContent='Runde abgebrochen. Drück auf „Start“ für eine neue Runde.';$('#sStart').hidden=false}
+$('#sStart').addEventListener('click',sortStart);
+$$('.bin').forEach(b=>b.addEventListener('click',()=>sortAns(+b.dataset.k)));
+document.addEventListener('keydown',e=>{if(st.mode==='sortieren'&&so.on&&['1','2','3'].includes(e.key)){e.preventDefault();sortAns(+e.key-1)}});
+
+/* ---------- Rechentraining ---------- */
+const LIFT=[{n:'Kran',s:'Ein Kran hebt ein Betonfertigteil',m:[1,8,.5],h:[3,18,.5]},{n:'Gabelstapler',s:'Ein Gabelstapler hebt einen Big Bag Zement',m:[.5,1.5,.25],h:[1,4,.5]},{n:'Radlader',s:'Ein Radlader hebt seine Schaufel voll Kies',m:[1.5,5,.5],h:[2,4.5,.5]}];
+const VEH=[{n:'Radlader',m:[12,30,1],v:[6,30,2]},{n:'beladener Muldenkipper',m:[30,90,5],v:[10,40,2]},{n:'Sattelzug mit Schotter',m:[20,40,1],v:[20,60,5]}];
+const SPR=[{n:'Siebfeder am Schwingsieb',D:[40,160,10],s:[10,40,5]},{n:'Feder der Überlastsicherung am Brecher',D:[100,300,20],s:[5,30,5]},{n:'Andrückfeder am Gurtabstreifer',D:[5,30,1],s:[10,60,5]}];
+const FALL=[{r:[2,20,.5],q:h=>`Ein Stein rutscht vom Bandabwurf und fällt ${fmt(h)} m tief. Mit welcher Geschwindigkeit trifft er auf?`},{r:[5,25,1],q:h=>`Ein Brocken löst sich an der Abbauwand und fällt ${fmt(h)} m tief. Wie schnell ist er beim Aufprall?`},{r:[1,4,.5],q:h=>`Eine Mahlkugel fällt in der Kugelmühle ${fmt(h)} m tief. Wie schnell ist sie beim Aufprall?`}];
+const GEN=[
+{l:1,f(){const c=pick(LIFT),m=rr(...c.m),h=rr(...c.h),kg=m*1000,E=kg*G*h;return{k:'Potenzielle Energie · '+c.n,q:`${c.s} (${fmt(m)} t) um ${fmt(h)} m an. Welche potenzielle Energie gewinnt die Last?`,giv:[`m = ${fmt(m)} t`,`h = ${fmt(h)} m`,'g = 9,81 m/s²'],a:E/1000,u:'kJ',f:'E<sub>pot</sub> = m · g · h',tip:'Masse in kg einsetzen (1 t = 1.000 kg), das Ergebnis in J durch 1.000 teilen.',sol:[`m = ${fmt(m)} t = ${fmt(kg,0)} kg`,`E<sub>pot</sub> = m · g · h = ${fmt(kg,0)} kg · 9,81 m/s² · ${fmt(h)} m`,`E<sub>pot</sub> = ${fmt(E,0)} J ≈ <b>${fmt(E/1000,1)} kJ</b>`]}}},
+{l:1,f(){const c=pick(VEH),m=rr(...c.m),v=rr(...c.v),kg=m*1000,ms=v/3.6,E=.5*kg*ms*ms;return{k:'Kinetische Energie · '+c.n,q:`Ein ${c.n} mit ${fmt(m)} t fährt mit ${fmt(v)} km/h über das Werksgelände. Wie groß ist seine kinetische Energie?`,giv:[`m = ${fmt(m)} t`,`v = ${fmt(v)} km/h`],a:E/1000,u:'kJ',f:'E<sub>kin</sub> = ½ · m · v²',tip:'Erst km/h : 3,6 = m/s, dann die Masse in kg einsetzen.',sol:[`v = ${fmt(v)} km/h : 3,6 ≈ ${fmt(ms,2)} m/s; m = ${fmt(kg,0)} kg`,`E<sub>kin</sub> = ½ · m · v² = ½ · ${fmt(kg,0)} kg · (${fmt(ms,2)} m/s)²`,`E<sub>kin</sub> ≈ ${fmt(E,0)} J ≈ <b>${fmt(E/1000,1)} kJ</b>`]}}},
+{l:1,f(){const c=pick(SPR),D=rr(...c.D),s=rr(...c.s),E=.5*D*s*s/1000;return{k:'Federenergie · '+c.n,q:`Die ${c.n} hat eine Federkonstante von ${fmt(D)} N/mm und wird um ${fmt(s)} mm zusammengedrückt. Wie viel Spannenergie speichert sie?`,giv:[`D = ${fmt(D)} N/mm`,`s = ${fmt(s)} mm`],a:E,u:'J',f:'E<sub>F</sub> = ½ · D · s²',tip:'In N/m und m umrechnen – oder in N/mm und mm rechnen und das Ergebnis (N · mm) durch 1.000 teilen.',sol:[`D = ${fmt(D)} N/mm = ${fmt(D*1000,0)} N/m; s = ${fmt(s)} mm = ${fmt(s/1000,3)} m`,`E<sub>F</sub> = ½ · D · s² = ½ · ${fmt(D*1000,0)} N/m · (${fmt(s/1000,3)} m)²`,`E<sub>F</sub> = <b>${fmt(E,2)} J</b>`]}}},
+{l:1,f(){const m=rr(500,3000,100),h=rr(2,10,.5),E=m*G*h;return{k:'Energieumwandlung · Fallbirne',q:`Eine Fallbirne (${fmt(m,0)} kg) zum Zerschlagen von Knäppern wird ${fmt(h)} m hochgezogen und ausgeklinkt. Mit welcher kinetischen Energie trifft sie auf den Block? Reibung vernachlässigen.`,giv:[`m = ${fmt(m,0)} kg`,`h = ${fmt(h)} m`,'g = 9,81 m/s²'],a:E/1000,u:'kJ',f:'E<sub>kin, unten</sub> = E<sub>pot, oben</sub> = m · g · h',tip:'Die gesamte Lageenergie wird beim Fall zu Bewegungsenergie.',sol:['Energieerhaltung: E<sub>kin</sub> unten = E<sub>pot</sub> oben = m · g · h',`E<sub>kin</sub> = ${fmt(m,0)} kg · 9,81 m/s² · ${fmt(h)} m = ${fmt(E,0)} J ≈ <b>${fmt(E/1000,1)} kJ</b>`]}}},
+{l:1,f(){const m=rr(10,80,5),h=rr(8,30,1),E=m*G*h;return{k:'Potenzielle Energie · Becherwerk',q:`Ein Becherwerk hebt ${fmt(m,0)} t Splitt auf ${fmt(h,0)} m Höhe in ein Silo. Welche potenzielle Energie hat der Splitt dann gegenüber dem Boden?`,giv:[`m = ${fmt(m,0)} t`,`h = ${fmt(h,0)} m`,'g = 9,81 m/s²'],a:E/1000,u:'MJ',f:'E<sub>pot</sub> = m · g · h',tip:'Masse in kg, Ergebnis in J. 1 MJ = 1.000.000 J.',sol:[`E<sub>pot</sub> = m · g · h = ${fmt(m*1000,0)} kg · 9,81 m/s² · ${fmt(h,0)} m`,`E<sub>pot</sub> = ${fmt(E*1000,0)} J ≈ <b>${fmt(E/1000,2)} MJ</b>`]}}},
+{l:2,f(){const c=pick(FALL),h=rr(...c.r),v=Math.sqrt(2*G*h);return{k:'Umstellen · Aufprallgeschwindigkeit',q:c.q(h)+' Luftwiderstand vernachlässigen.',giv:[`h = ${fmt(h)} m`,'g = 9,81 m/s²'],a:v,u:'m/s',f:'v = √(2 · g · h)',tip:'Setze m · g · h = ½ · m · v² und stelle nach v um – die Masse kürzt sich heraus.',sol:['m · g · h = ½ · m · v²  ⇒  v = √(2 · g · h)',`v = √(2 · 9,81 m/s² · ${fmt(h)} m) = √(${fmt(2*G*h,2)} m²/s²)`,`v ≈ <b>${fmt(v,2)} m/s</b> (≈ ${fmt(v*3.6,0)} km/h)`]}}},
+{l:2,f(){const m=rr(1,6,.5),h0=rr(2,18,.5),E=Math.round(m*G*h0*10)/10,h=E/(m*G);return{k:'Umstellen · Hubhöhe',q:`Ein Kran hat einem Betonfertigteil (${fmt(m)} t) beim Heben ${fmt(E,1)} kJ potenzielle Energie zugeführt. Auf welche Höhe wurde es gehoben?`,giv:[`E<sub>pot</sub> = ${fmt(E,1)} kJ`,`m = ${fmt(m)} t`,'g = 9,81 m/s²'],a:h,u:'m',f:'h = E<sub>pot</sub> : (m · g)',tip:'E<sub>pot</sub> = m · g · h nach h umstellen. Energie in J, Masse in kg.',sol:['h = E<sub>pot</sub> : (m · g)',`h = ${fmt(E*1000,0)} J : (${fmt(m*1000,0)} kg · 9,81 m/s²)`,`h ≈ <b>${fmt(h,2)} m</b>`]}}},
+{l:2,f(){const m=rr(20,60,5),v0=rr(10,40,2),E=Math.round(.5*m*(v0/3.6)**2*10)/10,ms=Math.sqrt(2*E/m),v=ms*3.6;return{k:'Umstellen · Geschwindigkeit',q:`Ein beladener Muldenkipper (${fmt(m,0)} t) hat eine kinetische Energie von ${fmt(E,1)} kJ. Wie schnell fährt er? Gib das Ergebnis in km/h an.`,giv:[`E<sub>kin</sub> = ${fmt(E,1)} kJ`,`m = ${fmt(m,0)} t`],a:v,u:'km/h',f:'v = √(2 · E<sub>kin</sub> : m)',tip:'E<sub>kin</sub> = ½ · m · v² nach v umstellen, dann m/s · 3,6 = km/h.',sol:[`v = √(2 · E<sub>kin</sub> : m) = √(2 · ${fmt(E*1000,0)} J : ${fmt(m*1000,0)} kg)`,`v ≈ ${fmt(ms,2)} m/s`,`v ≈ ${fmt(ms,2)} m/s · 3,6 ≈ <b>${fmt(v,1)} km/h</b>`]}}},
+{l:2,f(){const D=rr(40,160,10),s0=rr(10,40,5),E=Math.round(.5*D*s0*s0/1000*100)/100,s=Math.sqrt(2000*E/D);return{k:'Umstellen · Federweg',q:`Eine Siebfeder (D = ${fmt(D,0)} N/mm) speichert ${fmt(E,2)} J Spannenergie. Um wie viele Millimeter ist sie zusammengedrückt?`,giv:[`E<sub>F</sub> = ${fmt(E,2)} J`,`D = ${fmt(D,0)} N/mm`],a:s,u:'mm',f:'s = √(2 · E<sub>F</sub> : D)',tip:'Rechne in N · mm und N/mm, dann kommt s direkt in mm heraus: 1 J = 1.000 N · mm.',sol:[`E<sub>F</sub> = ${fmt(E,2)} J = ${fmt(E*1000,0)} N · mm`,`s = √(2 · E<sub>F</sub> : D) = √(2 · ${fmt(E*1000,0)} N · mm : ${fmt(D,0)} N/mm) = √(${fmt(2000*E/D,1)} mm²)`,`s ≈ <b>${fmt(s,1)} mm</b>`]}}},
+{l:2,f(){const v1=rr(10,25,5),v2=v1+rr(5,25,5),k=(v2/v1)**2;return{k:'Vergleich · Geschwindigkeit',q:`Ein Radlader beschleunigt von ${v1} km/h auf ${v2} km/h. Auf das Wievielfache steigt seine kinetische Energie?`,giv:[`v₁ = ${v1} km/h`,`v₂ = ${v2} km/h`],a:k,u:'-fach',f:'E₂ : E₁ = (v₂ : v₁)²',tip:'Die Masse bleibt gleich und kürzt sich heraus. Nur das Verhältnis der Geschwindigkeiten zählt – im Quadrat.',sol:[`E₂ : E₁ = (v₂ : v₁)² = (${v2} : ${v1})²`,`= ${fmt(v2/v1,3)}² ≈ <b>${fmt(k,2)}-fach</b>`]}}}
+];
+let cs={lvl:'1',g:null,t:null,tries:0,done:false,solved:0,att:0,streak:0};
+function cstats(){$('#cSolved').textContent=cs.solved;$('#cStreak').textContent=cs.streak;$('#cQuote').textContent=cs.att?Math.round(cs.solved/cs.att*100)+' %':'–'}
+function newCalc(){const pool=GEN.filter(g=>cs.lvl==='m'||String(g.l)===cs.lvl);let g=pick(pool);if(pool.length>1)while(g===cs.g)g=pick(pool);cs.g=g;cs.t=g.f();cs.tries=0;cs.done=false;renderCalc()}
+function renderCalc(){const t=cs.t;$('#ctask').innerHTML=`<p class="kick">${t.k}</p><p class="q">${t.q}</p><ul class="giv">${t.giv.map(g=>`<li>${g}</li>`).join('')}</ul><div class="ansrow"><label class="sr" for="cans">Ergebnis in ${t.u}</label><input id="cans" inputmode="decimal" autocomplete="off" placeholder="Ergebnis"><span class="unit">${t.u}</span><button class="btn pri" id="cchk">Prüfen</button></div><div class="ansrow mt"><button class="btn ghost" id="ctip">Formel-Tipp</button><button class="btn ghost" id="csol">Lösung zeigen</button></div><div id="ctipbox"></div><div id="cfb"></div>`;cstats()}
+function cEnd(ok,shown){const t=cs.t;$('#cans').disabled=true;$('#cchk').disabled=true;$('#csol').disabled=true;$('#cfb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?(cs.streak>2?`Richtig! ${cs.streak} in Folge.`:'Richtig!'):shown?'So geht’s:':'Leider nicht richtig.'}</h3><p class="kick">Lösungsweg</p><ol class="sol">${t.sol.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn pri" id="cnext">Nächste Aufgabe</button></div>`;cstats();$('#cnext').focus({preventScroll:true})}
+function cCheck(){if(cs.done)return;const t=cs.t,inp=$('#cans'),v=parseNum(inp.value);if(!isFinite(v)){$('#cfb').innerHTML='<div class="fb no"><p>Bitte gib eine Zahl ein.</p></div>';inp.focus();return}cs.tries++;if(near(v,t.a)){cs.done=true;cs.att++;cs.solved++;cs.streak++;snd('ok');cEnd(true);if(cs.streak>=5)unlock('serie');if(cs.g&&cs.g.l===2){store.l2=(store.l2|0)+1;save();if(store.l2>=10)unlock('umsteller')}}else if(cs.tries<2){snd('no');$('#cfb').innerHTML=`<div class="fb no"><h3>Noch nicht.</h3><p>${errHint(v,t.a)}</p><p class="kick">Ein Versuch bleibt.</p></div>`;inp.select()}else{cs.done=true;cs.att++;cs.streak=0;snd('no');cEnd(false)}}
+$('#ctask').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='cchk')cCheck();else if(b.id==='cnext')newCalc();else if(b.id==='csol'&&!cs.done){cs.done=true;cs.att++;cs.streak=0;cEnd(false,true)}else if(b.id==='ctip'){$('#ctipbox').innerHTML=`<div class="tipb"><span class="f">${cs.t.f}</span><p>${cs.t.tip}</p></div>`;b.disabled=true}});
+$('#ctask').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cans'){e.preventDefault();cCheck()}});
+$('#lvl').addEventListener('change',e=>{cs.lvl=e.target.value;cs.g=null;store.lvl=cs.lvl;save();newCalc()});
+$('#cNew').addEventListener('click',newCalc);
+if(['1','2','m'].includes(store.lvl)){cs.lvl=store.lvl;$('#lvl').value=cs.lvl}
+
+/* ---------- Simulator ---------- */
+const sim={tab:'fall',m:5,h:12,run:false,raf:0,D:80,s:25,mt:40,v:30,x:60,last:0,traf:0};
+const Yf=hm=>370-hm*11;
+function setFall(y,v){
+ const r=6+sim.m*.55,cy=Yf(y)-r,Eg=sim.m*G*sim.h,Ep=sim.m*G*y,Ek=Math.max(0,Eg-Ep);
+ $('#fStone').setAttribute('transform',`translate(138 ${cy.toFixed(1)}) scale(${(r/11).toFixed(3)})`);
+ const vel=$('#fVel');if(v>.3){vel.setAttribute('d',`M138 ${(cy+r+2).toFixed(1)} V${(cy+r+4+v*3.2).toFixed(1)}`);vel.setAttribute('opacity','1')}else vel.setAttribute('opacity','0');
+ $('#bPot').style.width=(Ep/Eg*100)+'%';$('#bKin').style.width=(Ek/Eg*100)+'%';
+ $('#vPot').textContent=fE(Ep);$('#vKin').textContent=fE(Ek);
+}
+function drawFall(){
+ cancelAnimationFrame(sim.raf);sim.run=false;
+ const yb=Yf(sim.h),y0=Math.min(yb+46,368),vEnd=Math.sqrt(2*G*sim.h);
+ $('#fBelt').setAttribute('d',`M0 ${y0} L122 ${yb+2}`);$('#fDrum').setAttribute('cy',yb+8);
+ $('#fSup').setAttribute('d',`M60 ${((y0+yb)/2+4).toFixed(1)} V370`);
+ $('#fDim').setAttribute('d',`M215 ${yb+4} V366`);$('#fDimT').setAttribute('y',((yb+370)/2+5).toFixed(1));$('#fDimT').textContent=`h = ${fmt(sim.h,1)} m`;
+ $('#fHit').setAttribute('opacity','0');
+ $('#ofm').textContent=fmt(sim.m,1)+' kg';$('#ofh').textContent=fmt(sim.h,1)+' m';
+ $('#fE').textContent=fE(sim.m*G*sim.h);$('#fV').textContent=`${fmt(vEnd,1)} m/s`;$('#fT').textContent=`${fmt(Math.sqrt(2*sim.h/G),2)} s`;
+ $('#fV').title=`${fmt(vEnd*3.6,0)} km/h`;
+ setFall(sim.h,0);
+}
+function dropStone(){
+ if(sim.run)return;drawFall();sim.run=true;const tf=Math.sqrt(2*sim.h/G),t0=performance.now();
+ const step=now=>{let t=reduce?tf:(now-t0)/1000;if(t>=tf){t=tf;sim.run=false}const y=Math.max(0,sim.h-.5*G*t*t);setFall(y,G*t);if(sim.run)sim.raf=requestAnimationFrame(step);else $('#fHit').setAttribute('opacity','1')};
+ sim.raf=requestAnimationFrame(step);
+}
+const spring=(x,y0,y1,n,w)=>{let d=`M${x} ${y0}`;const sg=(y1-y0)/(n*2);for(let k=1;k<n*2;k++)d+=` L${x+(k%2?w:-w)} ${(y0+sg*k).toFixed(1)}`;return d+` L${x} ${y1}`};
+function drawSpring(){
+ const L=150-sim.s*1.6,yt=286-L,F=sim.D*sim.s,E=.5*sim.D*sim.s*sim.s/1000;
+ $('#sSpr').setAttribute('d',spring(180,yt,286,6,26));$('#sBox').setAttribute('transform',`translate(0 ${yt-64})`);
+ $('#sBr').setAttribute('d',sim.s>0?`M336 136 V${yt} M330 136 H342 M330 ${yt} H342`:'');
+ const lb=$('#sLbl');lb.setAttribute('y',((136+yt)/2+5).toFixed(1));lb.textContent=`s = ${sim.s} mm`;
+ $('#osd').textContent=sim.D+' N/mm';$('#oss').textContent=sim.s+' mm';
+ $('#bSE').style.width=(E/360*100)+'%';$('#bSF').style.width=(F/12000*100)+'%';
+ $('#vSE').textContent=fmt(E,1)+' J';$('#vSF').textContent=fmt(F/1000,2)+' kN';
+ $('#sE').textContent=fmt(E,1)+' J';$('#sF').textContent=fmt(F,0)+' N';$('#sH').textContent=fmt(E/4,1)+' J';
+}
+function drawTruck(){
+ const ms=sim.v/3.6,E=.5*sim.mt*1000*ms*ms,h=ms*ms/(2*G);
+ $('#otm').textContent=sim.mt+' t';$('#otv').textContent=sim.v+' km/h';
+ $('#bTE').style.width=(E/11111111*100)+'%';$('#vTE').textContent=fE(E);
+ $('#tE').textContent=fE(E);$('#tV').textContent=fmt(ms,1)+' m/s';$('#tH').textContent=fmt(h,1)+' m';
+ $('#tLines').setAttribute('opacity',(sim.v/60).toFixed(2));
+ $('#tNote').textContent=sim.v>0?`Mit ${sim.v} km/h steckt im Kipper so viel Energie, als würde er aus ${fmt(h,1)} m Höhe herunterfallen. Bei ${sim.v*2} km/h wären es ${fmt(h*4,1)} m – die vierfache Energie. Diese Energie müssen die Bremsen beim Anhalten in Wärme umwandeln.`:'Steht der Kipper, hat er keine kinetische Energie.';
+ if(reduce)$('#tr').setAttribute('transform','translate(100 65) scale(.6)');
+}
+function truckLoop(now){
+ if(!(st.mode==='simulator'&&sim.tab==='fahr')||reduce){sim.traf=0;sim.last=0;return}
+ const dt=sim.last?Math.min(.05,(now-sim.last)/1000):0;sim.last=now;sim.x+=sim.v*3*dt;if(sim.x>380)sim.x=-150;
+ $('#tr').setAttribute('transform',`translate(${sim.x.toFixed(1)} 65) scale(.6)`);sim.traf=requestAnimationFrame(truckLoop);
+}
+const os={m:800,D:200,A:6,ph:0,run:false,raf:0,last:0};
+const oW=()=>Math.sqrt(os.D*1000/os.m);
+function oDraw(){
+ const w=oW(),A=os.A/1000,x=A*Math.cos(os.ph),v=-A*w*Math.sin(os.ph),Eg=.5*os.D*1000*A*A,EF=.5*os.D*1000*x*x,Ek=.5*os.m*v*v,yt=156+x*6000;
+ $('#oSpr').setAttribute('d',spring(180,+yt.toFixed(1),286,6,26));$('#oBox').setAttribute('transform',`translate(0 ${(yt-64).toFixed(1)})`);
+ const L=v/(A*w)*44,yc=yt-32,ov=$('#oVel');
+ if(Math.abs(L)>5){ov.setAttribute('d',`M300 ${yc.toFixed(1)} V${(yc+L).toFixed(1)}`);ov.setAttribute('opacity','1')}else ov.setAttribute('opacity','0');
+ $('#bOF').style.width=(EF/Eg*100)+'%';$('#bOK').style.width=(Ek/Eg*100)+'%';
+ $('#vOF').textContent=fmt(EF,2)+' J';$('#vOK').textContent=fmt(Ek,2)+' J';
+}
+function oParams(){
+ const w=oW(),A=os.A/1000;
+ $('#oom').textContent=fmt(os.m,0)+' kg';$('#ooD').textContent=os.D+' N/mm';$('#ooA').textContent=os.A+' mm';
+ $('#oF').textContent=fmt(w/(2*Math.PI),2)+' Hz';$('#oV').textContent=fmt(A*w,3)+' m/s';$('#oE').textContent=fmt(.5*os.D*1000*A*A,2)+' J';
+ oDraw();
+}
+function oLoop(now){
+ if(!(os.run&&st.mode==='simulator'&&sim.tab==='schwing')){os.raf=0;os.last=0;return}
+ const dt=os.last?Math.min(.05,(now-os.last)/1000):0;os.last=now;
+ os.ph=(os.ph+oW()*dt/($('#oSlow').checked?5:1))%(2*Math.PI);oDraw();os.raf=requestAnimationFrame(oLoop);
+}
+function oSet(run){os.run=run&&!reduce;$('#oGo').textContent=os.run?'Stopp':'Start';if(os.run&&!os.raf){os.last=0;os.raf=requestAnimationFrame(oLoop)}}
+if(reduce)$('#oGo').hidden=true;
+$('#oGo').addEventListener('click',()=>oSet(!os.run));
+$('#oStep').addEventListener('click',()=>{oSet(false);os.ph=(os.ph+Math.PI/6)%(2*Math.PI);oDraw()});
+$('#om').addEventListener('input',e=>{os.m=+e.target.value;oParams()});
+$('#oD').addEventListener('input',e=>{os.D=+e.target.value;oParams()});
+$('#oA').addEventListener('input',e=>{os.A=+e.target.value;oParams()});
+function simShow(){
+ $$('.seg').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.s===sim.tab)));
+ ['fall','feder','fahr','schwing'].forEach(k=>{$('#sim-'+k).hidden=k!==sim.tab});
+ const ss=Array.isArray(store.sims)?store.sims:(store.sims=[]);if(!ss.includes(sim.tab)){ss.push(sim.tab);save()}if(ss.length>=4)unlock('forscher');
+ if(sim.tab==='fahr'&&!sim.traf&&!reduce){sim.last=0;sim.traf=requestAnimationFrame(truckLoop)}
+ if(sim.tab==='schwing'&&os.run&&!os.raf){os.last=0;os.raf=requestAnimationFrame(oLoop)}
+}
+$$('.seg').forEach(b=>b.addEventListener('click',()=>{sim.tab=b.dataset.s;simShow()}));
+$('#fm').addEventListener('input',e=>{sim.m=+e.target.value;drawFall()});
+$('#fh').addEventListener('input',e=>{sim.h=+e.target.value;drawFall()});
+$('#fGo').addEventListener('click',dropStone);
+$('#fBack').addEventListener('click',drawFall);
+$('#sd').addEventListener('input',e=>{sim.D=+e.target.value;drawSpring()});
+$('#ss').addEventListener('input',e=>{sim.s=+e.target.value;drawSpring()});
+$('#tm').addEventListener('input',e=>{sim.mt=+e.target.value;drawTruck()});
+$('#tv').addEventListener('input',e=>{sim.v=+e.target.value;drawTruck()});
+
+/* ---------- Energie-Duell ---------- */
+const TY=['Bewegungsenergie','Lageenergie','Federenergie'],TC=['kin','pot','fed'];
+const ICON=$$('.bin svg').map(s=>s.outerHTML);
+const kin=(m,v,ml,vl)=>({d:[`Masse ${ml}`,`Geschwindigkeit ${vl}`],E:.5*m*v*v,c:`E<sub>kin</sub> = ½ · ${fmt(m,0)} kg · (${fmt(v,2)} m/s)²`});
+const pot=(m,h,ml)=>({d:[`Masse ${ml}`,`Höhe ${fmt(h)} m`],E:m*G*h,c:`E<sub>pot</sub> = ${fmt(m,0)} kg · 9,81 m/s² · ${fmt(h)} m`});
+const fed=(D,s)=>({d:[`Federkonstante ${fmt(D,0)} N/mm`,`Federweg ${fmt(s,0)} mm`],E:.5*D*s*s/1000,c:`E<sub>F</sub> = ½ · ${fmt(D*1000,0)} N/m · (${fmt(s/1000,3)} m)²`});
+const DT=[
+{t:0,n:'Mahlkugel in der Kugelmühle',g:()=>{const m=rr(2,8,1),v=rr(2,6,.5);return kin(m,v,`${m} kg`,`${fmt(v)} m/s`)}},
+{t:0,n:'Vorschlaghammer beim Schlag',g:()=>{const m=rr(3,8,1),v=rr(4,10,1);return kin(m,v,`${m} kg`,`${v} m/s`)}},
+{t:0,n:'Schubkarre mit Kies',g:()=>{const m=rr(80,150,10),v=rr(3,6,1);return kin(m,v/3.6,`${m} kg`,`${v} km/h`)}},
+{t:0,n:'Radlader',g:()=>{const m=rr(12,30,1),v=rr(5,30,1);return kin(m*1000,v/3.6,`${m} t`,`${v} km/h`)}},
+{t:0,n:'Muldenkipper, beladen',g:()=>{const m=rr(40,90,5),v=rr(10,40,2);return kin(m*1000,v/3.6,`${m} t`,`${v} km/h`)}},
+{t:0,n:'Schlagleiste im Prallbrecher',g:()=>{const m=rr(20,60,5),v=rr(25,45,5);return kin(m,v,`${m} kg`,`${v} m/s`)}},
+{t:1,n:'Stein auf dem Bandabwurf',g:()=>{const m=rr(1,10,1),h=rr(2,15,1);return pot(m,h,`${m} kg`)}},
+{t:1,n:'Big Bag Zement am Stapler',g:()=>{const m=rr(.5,1.5,.25),h=rr(1,5,.5);return pot(m*1000,h,`${fmt(m)} t`)}},
+{t:1,n:'Betonfertigteil am Kran',g:()=>{const m=rr(2,8,.5),h=rr(3,15,1);return pot(m*1000,h,`${fmt(m)} t`)}},
+{t:1,n:'Fallbirne, hochgezogen',g:()=>{const m=rr(1,3,.5),h=rr(3,10,1);return pot(m*1000,h,`${fmt(m)} t`)}},
+{t:1,n:'Splitt im Silo',g:()=>{const m=rr(50,200,10),h=rr(5,20,1);return pot(m*1000,h,`${m} t`)}},
+{t:2,n:'Siebfeder am Schwingsieb',g:()=>fed(rr(40,200,10),rr(10,40,5))},
+{t:2,n:'Feder im Federspeicher-Bremszylinder',g:()=>fed(rr(100,200,10),rr(50,80,5))},
+{t:2,n:'Gummipuffer an der Kranbahn',g:()=>fed(rr(200,800,50),rr(20,60,5))},
+{t:2,n:'Andrückfeder am Gurtabstreifer',g:()=>fed(rr(5,30,5),rr(20,60,10))}
+];
+let du={r:0,ok:0,cur:null,ans:null};
+function duelPair(){for(let k=0;k<2000;k++){const A=pick(DT),B=pick(DT);if(A===B||(A.t===B.t&&Math.random()<.4))continue;const a={...A.g(),n:A.n,t:A.t},b={...B.g(),n:B.n,t:B.t},q=Math.max(a.E,b.E)/Math.min(a.E,b.E);if(q>=1.3&&q<=5)return[a,b]}const a={...DT[3].g(),n:DT[3].n,t:0},b={...DT[8].g(),n:DT[8].n,t:1};return[a,b]}
+function duelCard(el,c,show,cls,pct){el.className='dc'+(cls?' '+cls:'');el.disabled=show;el.style.setProperty('--c',`var(--${TC[c.t]})`);el.innerHTML=`${ICON[c.t]}<span class="ty">${TY[c.t]}</span><b class="nm">${c.n}</b>${c.d.map(x=>`<span>${x}</span>`).join('')}${show?`<span class="ev">${fE(c.E)}</span><span class="track"><i style="width:${pct}%;background:var(--c)"></i></span>`:''}`}
+function duelStats(){$('#dRound').textContent=Math.max(1,Math.min(du.r,10));$('#dScore').textContent=du.ok;$('#dBest').textContent=store.duelBest!=null?store.duelBest+' von 10':'–'}
+function duelNext(){du.r++;du.cur=duelPair();du.ans=null;duelCard($('#dA'),du.cur[0],false);duelCard($('#dB'),du.cur[1],false);$('#dfb').innerHTML='';duelStats()}
+function duelNew(){du={r:0,ok:0,cur:null,ans:null};duelNext()}
+function duelAns(k){
+ if(du.ans!=null||!du.cur)return;du.ans=k;const [a,b]=du.cur,w=a.E>b.E?0:1,ok=k===w,mx=Math.max(a.E,b.E);if(ok)du.ok++;snd(ok?'ok':'no');
+ [a,b].forEach((c,i)=>duelCard($(i?'#dB':'#dA'),c,true,(i===w?'win':'')+(i===k?' pick':''),c.E/mx*100));
+ const W=du.cur[w],q=W.E/du.cur[1-w].E;
+ const tip=a.t===0&&b.t===0?'Bei Bewegungsenergie zählt die Geschwindigkeit im Quadrat – sie wiegt oft mehr als die Masse.':(a.t===2||b.t===2)?'Federn speichern meist nur Joule bis wenige Kilojoule. Schwere Fahrzeuge und Lasten in der Höhe kommen schnell auf Kilo- bis Megajoule.':(a.t===1&&b.t===1)?'Bei Lageenergie zählen Masse und Höhe gleich stark: doppelt so schwer oder doppelt so hoch ergibt doppelte Energie.':'';
+ $('#dfb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?'Richtig!':'Daneben.'}</h3><p><b>${W.n}</b> hat rund ${fmt(q,1)}-mal so viel Energie.</p><ol class="sol"><li>${a.n}: ${a.c} ≈ <b>${fE(a.E)}</b></li><li>${b.n}: ${b.c} ≈ <b>${fE(b.E)}</b></li></ol>${tip?`<p>${tip}</p>`:''}<button class="btn pri" id="dNext">${du.r>=10?'Zum Ergebnis':'Nächste Runde'}</button></div>`;
+ duelStats();$('#dNext').focus({preventScroll:true});
+}
+function duelEnd(){
+ const rec=du.ok>0&&(store.duelBest==null||du.ok>store.duelBest);if(rec){store.duelBest=du.ok;save()}duelStats();
+ $('#dfb').innerHTML=`<div class="fb ${du.ok>=6?'ok':'no'}"><h3>${du.ok} von 10 richtig${rec?' – neuer Bestwert!':''}</h3><p>${du.ok>=9?'Starkes Gefühl für Energie!':du.ok>=6?'Gut geschätzt. Mit den Formeln im Kopf wird es noch besser.':'Schätzen ist schwer – rechne im Zweifel kurz nach. Die Formelkarte hilft.'}</p><button class="btn pri" id="dAgain">Neues Duell</button></div>`;
+ $('#dAgain').focus({preventScroll:true});
+ if(du.ok>=8)unlock('duell8');if(du.ok===10)unlock('duell10');
+}
+$('#dA').addEventListener('click',()=>duelAns(0));$('#dB').addEventListener('click',()=>duelAns(1));
+$('#dfb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='dNext'){if(du.r>=10)duelEnd();else duelNext()}else if(b.id==='dAgain')duelNew()});
+
+/* ---------- Formel-Memory ---------- */
+const MEM=[['E<sub>kin</sub>','½ · m · v²'],['E<sub>pot</sub>','m · g · h'],['E<sub>F</sub>','½ · D · s²'],['Fall&shy;beschleu&shy;nigung g','9,81 m/s²'],['Feder&shy;kraft F','D · s'],['v im freien Fall','√(2 · g · h)'],['1 Joule','1 N · m'],['36 km/h','10 m/s'],['1 N/mm','1.000 N/m'],['1 MJ','1.000.000 J'],['Doppelte Geschwin&shy;digkeit','4-fache E<sub>kin</sub>'],['Doppelte Höhe','2-fache E<sub>pot</sub>'],['Doppelter Feder&shy;weg','4-fache E<sub>F</sub>'],['Einheit der Energie','Joule (J)'],['1 t','1.000 kg']];
+let me={cards:[],ps:[],open:[],moves:0,pairs:0,lock:false};
+function memStats(){$('#mMoves').textContent=me.moves;$('#mPairs').textContent=me.pairs;$('#mBest').textContent=store.memBest!=null?store.memBest+' Züge':'–'}
+function memCard(i){const c=me.cards[i],b=$(`.mc[data-i="${i}"]`),show=c.up||c.m;b.className='mc'+(c.m?' m':c.up?' up':'');b.disabled=!!c.m;b.innerHTML=show?`<span>${c.h}</span>`:'<span class="bk" aria-hidden="true">?</span>';if(show)b.removeAttribute('aria-label');else b.setAttribute('aria-label','Verdeckte Karte '+(i+1))}
+function memNew(){me.ps=shuffle(MEM).slice(0,8);me={cards:shuffle(me.ps.flatMap((p,k)=>[{p:k,h:p[0]},{p:k,h:p[1]}])),ps:me.ps,open:[],moves:0,pairs:0,lock:false};$('#mGrid').innerHTML=me.cards.map((c,i)=>`<button class="mc" data-i="${i}"></button>`).join('');me.cards.forEach((c,i)=>memCard(i));$('#mfb').textContent='';memStats()}
+function memFlip(i){
+ const c=me.cards[i];if(me.lock||c.up||c.m)return;c.up=true;me.open.push(i);memCard(i);if(me.open.length<2)return;
+ me.moves++;const [x,y]=me.open.map(j=>me.cards[j]),cur=me;
+ if(x.p===y.p){x.m=y.m=true;me.pairs++;me.open.forEach(memCard);me.open=[];const p=me.ps[x.p];snd('ok');
+  if(me.pairs===8){const rec=store.memBest==null||me.moves<store.memBest;if(rec){store.memBest=me.moves;save()}$('#mfb').innerHTML=`<b style="color:var(--ok)">Geschafft in ${me.moves} Zügen${rec?' – neuer Bestwert!':'.'}</b> Acht Züge wären perfekt.`;if(me.moves<=14)unlock('mem')}
+  else $('#mfb').innerHTML=`<b style="color:var(--ok)">Passt:</b> ${p[0]} ↔ ${p[1]}`}
+ else{snd('tick');me.lock=true;$('#mfb').textContent='Kein Paar – merk dir die Karten.';setTimeout(()=>{if(me!==cur)return;x.up=y.up=false;me.open.forEach(memCard);me.open=[];me.lock=false},1100)}
+ memStats();
+}
+$('#mGrid').addEventListener('click',e=>{const b=e.target.closest('.mc');if(b)memFlip(+b.dataset.i)});
+$('#mNew').addEventListener('click',memNew);
+
+/* ---------- Modi und Start ---------- */
+function setMode(m){
+ if(!MODES.includes(m))m='schicht';st.mode=m;
+ $$('.tab').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.m===m));if(b.dataset.m===m){const n=b.parentElement;n.scrollLeft=Math.max(0,b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2)}});
+ MODES.forEach(id=>{$('#'+id).hidden=id!==m});
+ if(m!=='sortieren')sortStop();
+ if(m==='rechnen'&&!cs.t)newCalc();
+ if(m==='duell'&&!du.cur)duelNew();
+ if(m==='memory'&&!me.cards.length)memNew();
+ if(m==='simulator')simShow();
+}
+function go(m){if(location.hash==='#'+m)setMode(m);else location.hash=m;window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.m)));
+addEventListener('hashchange',()=>setMode(location.hash.slice(1)));
+
+function start(data){
+ const d=data&&Array.isArray(data.res)?data:store.story;
+ if(d&&Array.isArray(d.res)&&d.res.length===15){const okIds=Array.isArray(d.ids)&&d.ids.length===15&&d.ids.every(x=>Number.isInteger(x)&&x>=0&&x<POOL.length);st.ids=okIds?d.ids:DEF.slice();buildShift(st.ids);st.n=d.n|0;st.res=d.res;st.i=Math.min(Math.max(0,d.i|0),TASKS.length);st.hint=d.hint||{};st.tries=d.tries||{}}
+ sndBtn();renderBadges();renderStory();sortStats();drawFall();drawSpring();drawTruck();oParams();
+ setMode(location.hash.slice(1)||'schicht');
+}
+window.claude?.hot?.snapshot(()=>({i:st.i,res:st.res,hint:st.hint,tries:st.tries,ids:st.ids,n:st.n}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
