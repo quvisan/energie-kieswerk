@@ -116,7 +116,7 @@ header p{margin:6px 0 0;font-weight:500;max-width:62ch}
 .prog button:hover{background:var(--bg)}
 .prog .no{font:700 20px/1 "Barlow Condensed",sans-serif}
 .dots{display:flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.dots i.y{background:var(--ok)}.dots i.n{background:var(--bad)}
+.dots i.y{background:var(--ok)}.dots i.w{background:var(--yel)}.dots i.n{background:var(--bad)}
 .prog .pt{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .helms{display:flex;gap:10px;margin:14px 0 4px}.helms svg{width:72px;height:48px}
 .rows{display:grid;gap:8px;margin:16px 0}
@@ -128,7 +128,7 @@ header p{margin:6px 0 0;font-weight:500;max-width:62ch}
 </style>
 <section id="schicht">
 <div class="wrap">
-<p class="lead"><b id="shName">Frühschicht</b> im Kieswerk. Arbeite dich durch die fünf Stationen – an jeder warten drei Aufgaben zu Bewegungs-, Lage- und Federenergie. Pro Aufgabe gibt es bis zu 100 Punkte, und jede neue Schicht stellt die Aufgaben neu zusammen.</p>
+<p class="lead"><b id="shName">Frühschicht</b> im Kieswerk. Arbeite dich durch die fünf Stationen – an jeder warten drei Aufgaben zu Bewegungs-, Lage- und Federenergie. Du kannst so oft probieren, wie du willst: Beim ersten Versuch gibt es 100 Punkte, beim zweiten 50, danach 25. Jede neue Schicht stellt die Aufgaben neu zusammen.</p>
 <div class="scene">
 <svg viewBox="0 0 1200 440" role="img" aria-label="Gezeichnetes Kieswerk: Abbauwand mit Radlader, Muldenkipper, Backenbrecher, Schwingsieb, Becherwerk und Silo">
 <defs>
@@ -337,14 +337,14 @@ header p{margin:6px 0 0;font-weight:500;max-width:62ch}
 </style>
 <section id="rechnen" hidden>
 <div class="wrap">
-<p class="lead">Immer neue Aufgaben mit wechselnden Werten aus dem Werk. Rechne mit g = 9,81 m/s² – gewertet wird auf 2 % genau. Komma oder Punkt sind beide erlaubt.</p>
+<p class="lead">Immer neue Aufgaben mit wechselnden Werten aus dem Werk. Rechne mit g = 9,81 m/s² – gewertet wird auf 2 % genau. Komma oder Punkt sind beide erlaubt, und du hast beliebig viele Versuche.</p>
 <div class="grid">
 <article class="card" id="ctask" aria-live="polite"></article>
 <aside class="card side">
 <h3>Training</h3>
 <label for="lvl" class="kick">Schwierigkeit</label>
 <select id="lvl"><option value="1">Grundaufgaben: Formel einsetzen</option><option value="2">Fortgeschritten: Umstellen und Vergleichen</option><option value="m">Gemischt</option></select>
-<div class="cstat"><div><b id="cSolved">0</b><span>gelöst</span></div><div><b id="cStreak">0</b><span>Serie</span></div><div><b id="cQuote">–</b><span>Quote</span></div></div>
+<div class="cstat"><div><b id="cSolved">0</b><span>gelöst</span></div><div><b id="cStreak">0</b><span>Serie</span></div><div><b id="cQuote">–</b><span>beim 1. Versuch</span></div></div>
 <button class="btn ghost" id="cNew">Andere Aufgabe</button>
 </aside>
 </div>
@@ -685,7 +685,7 @@ const BADGES=[
 {id:'duell8',n:'Energie-Gespür',d:'Mindestens 8 von 10 im Energie-Duell.',s:'bars'},
 {id:'duell10',n:'Volltreffer',d:'10 von 10 im Energie-Duell.',s:'star'},
 {id:'mem',n:'Gutes Gedächtnis',d:'Formel-Memory in höchstens 14 Zügen gelöst.',s:'cards'},
-{id:'serie',n:'Rechenserie',d:'5 Rechenaufgaben hintereinander richtig.',s:'sum'},
+{id:'serie',n:'Rechenserie',d:'5 Rechenaufgaben hintereinander gleich beim ersten Versuch richtig.',s:'sum'},
 {id:'umsteller',n:'Umstell-Profi',d:'10 Aufgaben der Stufe „Fortgeschritten“ gelöst.',s:'sum'},
 {id:'forscher',n:'Forscher',d:'Alle vier Simulationen ausprobiert.',s:'wave'}
 ];
@@ -753,15 +753,17 @@ const errHint=(v,a)=>{
  return 'Noch nicht richtig. Prüfe Formel, Einheiten und Rechnung.';
 };
 
-let st={mode:'schicht',i:0,res:TASKS.map(()=>null),hint:{},tries:{},ord:{},ids:DEF.slice(),n:0};
+let st={mode:'schicht',i:0,res:TASKS.map(()=>null),hint:{},tries:{},wrong:{},ord:{},ids:DEF.slice(),n:0};
 const total=()=>st.res.reduce((s,r)=>s+(r?r.p:0),0);
 const idxOf=si=>TASKS.map((t,i)=>t.si===si?i:-1).filter(i=>i>=0);
-const persist=()=>{store.story={i:st.i,res:st.res,hint:st.hint,tries:st.tries,ids:st.ids,n:st.n};save()};
+const persist=()=>{store.story={i:st.i,res:st.res,hint:st.hint,tries:st.tries,wrong:st.wrong,ids:st.ids,n:st.n};save()};
+const ptsNext=i=>Math.max(0,([100,50][st.tries[i]||0]??25)-(st.hint[i]?25:0));
+function retryFb(i,msg){$('#fb').innerHTML=`<div class="fb no"><h3>Noch nicht.</h3><p>${msg}</p><p class="kick">Versuch es noch einmal – so oft du willst. Richtig gibt es jetzt noch ${ptsNext(i)} Punkte.</p><button class="btn ghost" id="give">Lösung anzeigen</button></div>`}
 const helm=on=>`<svg viewBox="0 0 48 32" aria-hidden="true"><path d="M9 25a15 15 0 0 1 30 0z" fill="${on?'#f2b600':'none'}" stroke="${on?'#1c1e20':'currentColor'}" stroke-width="2"/><path d="M4 25h40v4H4z" fill="${on?'#f2b600':'none'}" stroke="${on?'#1c1e20':'currentColor'}" stroke-width="2"/><path d="M24 10v15" stroke="${on?'#1c1e20':'currentColor'}" stroke-width="2"/></svg>`;
 
 function renderMarkers(){$$('.mk').forEach(b=>{const si=+b.dataset.s,done=idxOf(si).every(i=>st.res[i]);b.classList.toggle('done',done);b.classList.toggle('cur',st.i<TASKS.length&&TASKS[st.i].si===si);b.querySelector('i').textContent=done?'✓':String(si+1)})}
 function renderProg(){
- $('#prog').innerHTML=STATIONS.map((s,si)=>{const ix=idxOf(si),p=ix.reduce((a,i)=>a+(st.res[i]?st.res[i].p:0),0);return `<li><button data-s="${si}"><span class="no">${si+1}</span><span>${s.n}</span><span class="dots">${ix.map(i=>`<i class="${st.res[i]?(st.res[i].ok?'y':'n'):''}"></i>`).join('')}</span><span class="pt">${p}</span></button></li>`}).join('');
+ $('#prog').innerHTML=STATIONS.map((s,si)=>{const ix=idxOf(si),p=ix.reduce((a,i)=>a+(st.res[i]?st.res[i].p:0),0);return `<li><button data-s="${si}"><span class="no">${si+1}</span><span>${s.n}</span><span class="dots">${ix.map(i=>{const r=st.res[i];return `<i class="${!r?'':!r.ok?'n':(r.n||1)>1?'w':'y'}"></i>`}).join('')}</span><span class="pt">${p}</span></button></li>`}).join('');
  $('#sPts').textContent=fmt(total(),0);$('#hPts').textContent=fmt(total(),0);
  $('#hBest').textContent=store.best!=null?fmt(store.best,0):'–';
 }
@@ -777,7 +779,9 @@ function renderTask(){
  h+='<div id="fb"></div>';
  $('#task').innerHTML=h;
  if(t.y!=='mc'&&st.hint[i])showTip(true);
+ if(t.y==='mc')(st.wrong[i]||[]).forEach(k=>{const b=$(`#task .opt[data-k="${k}"]`);if(b){b.classList.add('no');b.disabled=true}});
  if(st.res[i])showRes(false);
+ else if(st.tries[i])retryFb(i,t.y==='mc'?'Die markierte Antwort stimmt nicht.':'Deine letzte Antwort stimmte noch nicht.');
 }
 function showTip(silent){
  const i=st.i,t=TASKS[i];if(!silent&&!st.res[i]){st.hint[i]=true;persist()}
@@ -786,8 +790,8 @@ function showTip(silent){
 }
 function showRes(focus){
  const i=st.i,t=TASKS[i],r=st.res[i],last=nextIndex()===-1;
- let h=`<div class="fb ${r.ok?'ok':'no'}"><h3>${r.ok?'Richtig!':'Leider nicht richtig.'}<span>+${r.p} Punkte</span></h3>`;
- if(t.y==='mc'){$$('#task .opt').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(k===t.a)b.classList.add('ok');else if(k===r.pick)b.classList.add('no')});h+=`<p>${t.ex}</p>`}
+ let h=`<div class="fb ${r.ok?'ok':'no'}"><h3>${r.gave?'Aufgelöst.':r.ok?((r.n||1)>1?'Richtig – im '+r.n+'. Versuch!':'Richtig!'):'Leider nicht richtig.'}<span>+${r.p} Punkte</span></h3>`;
+ if(t.y==='mc'){$$('#task .opt').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(k===t.a)b.classList.add('ok');else if(k===r.pick||(st.wrong[i]||[]).includes(k))b.classList.add('no')});h+=`<p>${t.ex}</p>`}
  else{const inp=$('#ans');inp.value=r.val??'';inp.disabled=true;$('#chk').disabled=true;const tb=$('#tip');if(tb)tb.disabled=true;h+=`<p class="kick">Lösungsweg</p><ol class="sol">${t.sol.map(x=>`<li>${x}</li>`).join('')}</ol>${t.ex?`<p>${t.ex}</p>`:''}`}
  h+=`<button class="btn pri" id="next">${last?'Zum Schichtbericht':'Weiter'}</button></div>`;
  $('#fb').innerHTML=h;
@@ -797,18 +801,15 @@ function after(){snd(st.res[st.i].ok?'ok':'no');persist();renderMarkers();render
 function checkStory(){
  const i=st.i,t=TASKS[i],inp=$('#ans'),v=parseNum(inp.value);
  if(!isFinite(v)){$('#fb').innerHTML='<div class="fb no"><p>Bitte gib eine Zahl ein, zum Beispiel 103 oder 7,0.</p></div>';inp.focus();return}
- st.tries[i]=(st.tries[i]||0)+1;
- if(near(v,t.a)){let p=st.tries[i]===1?100:50;if(st.hint[i])p-=25;st.res[i]={p:Math.max(0,p),ok:true,val:inp.value}}
- else if(st.tries[i]<2){snd('no');$('#fb').innerHTML=`<div class="fb no"><h3>Noch nicht.</h3><p>${errHint(v,t.a)}</p><p class="kick">Ein Versuch bleibt – dann gibt es noch 50 Punkte.</p></div>`;inp.select();persist();return}
- else st.res[i]={p:0,ok:false,val:inp.value};
- after();
+ if(near(v,t.a)){const p=ptsNext(i);st.tries[i]=(st.tries[i]||0)+1;st.res[i]={p,ok:true,val:inp.value,n:st.tries[i]};after()}
+ else{st.tries[i]=(st.tries[i]||0)+1;snd('no');persist();retryFb(i,errHint(v,t.a));inp.select()}
 }
 function renderReport(){
  const p=total(),pct=p/MAX,n=pct>=.85?3:pct>=.6?2:pct>=.3?1:0;
  if(store.best==null||p>store.best){store.best=p;save()}
  renderProg();
  const msg=['Das war noch nichts. Nimm dir die Formelkarte vor und versuch es noch einmal.','Ausbaufähig. Schau dir die Formelkarte an und trainiere im Rechentraining.','Gute Schicht! Schau dir die Lösungswege der falschen Aufgaben noch einmal an.','Starke Schicht! Du hast die mechanische Energie im Griff.'][n];
- const wrong=TASKS.map((t,i)=>i).filter(i=>st.res[i]&&!st.res[i].ok);
+ const wrong=TASKS.map((t,i)=>i).filter(i=>st.res[i]&&st.res[i].p<100);
  $('#task').innerHTML=`<p class="kick">${SHIFT[st.n%3]} beendet</p><h2>Schichtbericht</h2><div class="helms">${[0,1,2].map(k=>helm(k<n)).join('')}</div><p class="big"><b>${fmt(p,0)}</b>von ${fmt(MAX,0)} Punkten</p><p>${msg}</p>
  <div class="rows">${STATIONS.map((s,si)=>{const sp=idxOf(si).reduce((a,i)=>a+(st.res[i]?st.res[i].p:0),0);return `<div class="r"><span>${s.n}</span><div class="track"><i style="width:${sp/3}%;background:var(--acc)"></i></div><b>${sp}</b></div>`}).join('')}</div>
  ${wrong.length?`<p class="kick">Diese Aufgaben lohnen einen zweiten Blick:</p><div class="rev">${wrong.map(i=>`<button class="btn ghost" data-rev="${i}">${STATIONS[TASKS[i].si].n}, Aufgabe ${TASKS[i].ti+1}</button>`).join('')}</div>`:''}
@@ -820,19 +821,22 @@ function renderReport(){
 }
 function reportText(){
  const p=total(),q=p/MAX,n=q>=.85?3:q>=.6?2:q>=.3?1:0,name=$('#nm').value.trim();store.name=name;save();
- return [`Energie im Kieswerk – ${SHIFT[st.n%3]}`,name?`Name: ${name}`:'',`Datum: ${new Date().toLocaleDateString('de-DE')}`,`Punkte: ${fmt(p,0)} von ${fmt(MAX,0)} (${Math.round(q*100)} %), ${n} von 3 Helmen`,`Richtig gelöst: ${st.res.filter(r=>r&&r.ok).length} von ${TASKS.length} Aufgaben`,STATIONS.map((s,si)=>`${s.n}: ${idxOf(si).reduce((a,i)=>a+(st.res[i]?st.res[i].p:0),0)}`).join(' · ')].filter(Boolean).join('\n');
+ return [`Energie im Kieswerk – ${SHIFT[st.n%3]}`,name?`Name: ${name}`:'',`Datum: ${new Date().toLocaleDateString('de-DE')}`,`Punkte: ${fmt(p,0)} von ${fmt(MAX,0)} (${Math.round(q*100)} %), ${n} von 3 Helmen`,`Richtig gelöst: ${st.res.filter(r=>r&&r.ok).length} von ${TASKS.length} Aufgaben, davon ${st.res.filter(r=>r&&r.ok&&(r.n||1)===1).length} beim ersten Versuch`,STATIONS.map((s,si)=>`${s.n}: ${idxOf(si).reduce((a,i)=>a+(st.res[i]?st.res[i].p:0),0)}`).join(' · ')].filter(Boolean).join('\n');
 }
 function copyReport(){
  const txt=reportText(),msg=$('#cpMsg');
  const fail=()=>{msg.textContent='Automatisch kopieren ging nicht – markiere den Text und kopiere ihn selbst.';const ta=document.createElement('textarea');ta.rows=6;ta.readOnly=true;ta.value=txt;msg.appendChild(ta);ta.select()};
  try{navigator.clipboard.writeText(txt).then(()=>{msg.textContent='Kopiert! Du kannst das Ergebnis jetzt in eine Nachricht oder ins Lernportal einfügen.'},fail)}catch(e){fail()}
 }
-function resetStory(){st.n=(st.n||0)+1;st.ids=newIds(st.ids);buildShift(st.ids);st.i=0;st.res=TASKS.map(()=>null);st.hint={};st.tries={};st.ord={};persist();renderStory()}
+function resetStory(){st.n=(st.n||0)+1;st.ids=newIds(st.ids);buildShift(st.ids);st.i=0;st.res=TASKS.map(()=>null);st.hint={};st.tries={};st.wrong={};st.ord={};persist();renderStory()}
 function jump(si){const ix=idxOf(si);const f=ix.find(i=>!st.res[i]);st.i=f!==undefined?f:ix[0];persist();renderStory();$('#task').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
 
 $('#task').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const i=st.i;
- if(b.classList.contains('opt')&&!st.res[i]){const k=+b.dataset.k,ok=k===TASKS[i].a;st.res[i]={p:ok?100:0,ok,pick:k};after()}
+ if(b.classList.contains('opt')&&!st.res[i]){const k=+b.dataset.k;
+  if(k===TASKS[i].a){const p=ptsNext(i);st.tries[i]=(st.tries[i]||0)+1;st.res[i]={p,ok:true,pick:k,n:st.tries[i]};after()}
+  else{st.tries[i]=(st.tries[i]||0)+1;(st.wrong[i]=st.wrong[i]||[]).push(k);b.classList.add('no');b.disabled=true;snd('no');persist();retryFb(i,'Diese Antwort stimmt nicht.')}}
+ else if(b.id==='give'&&!st.res[i]){const inp=$('#ans');st.res[i]={p:0,ok:false,gave:true,val:inp?inp.value:'',n:st.tries[i]||0};after()}
  else if(b.id==='chk')checkStory();
  else if(b.id==='tip')showTip(false);
  else if(b.id==='next'){const j=nextIndex();st.i=j===-1?TASKS.length:j;persist();renderStory();$('#task').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
@@ -919,12 +923,12 @@ const GEN=[
 {l:2,f(){const D=rr(40,160,10),s0=rr(10,40,5),E=Math.round(.5*D*s0*s0/1000*100)/100,s=Math.sqrt(2000*E/D);return{k:'Umstellen · Federweg',q:`Eine Siebfeder (D = ${fmt(D,0)} N/mm) speichert ${fmt(E,2)} J Spannenergie. Um wie viele Millimeter ist sie zusammengedrückt?`,giv:[`E<sub>F</sub> = ${fmt(E,2)} J`,`D = ${fmt(D,0)} N/mm`],a:s,u:'mm',f:'s = √(2 · E<sub>F</sub> : D)',tip:'Rechne in N · mm und N/mm, dann kommt s direkt in mm heraus: 1 J = 1.000 N · mm.',sol:[`E<sub>F</sub> = ${fmt(E,2)} J = ${fmt(E*1000,0)} N · mm`,`s = √(2 · E<sub>F</sub> : D) = √(2 · ${fmt(E*1000,0)} N · mm : ${fmt(D,0)} N/mm) = √(${fmt(2000*E/D,1)} mm²)`,`s ≈ <b>${fmt(s,1)} mm</b>`]}}},
 {l:2,f(){const v1=rr(10,25,5),v2=v1+rr(5,25,5),k=(v2/v1)**2;return{k:'Vergleich · Geschwindigkeit',q:`Ein Radlader beschleunigt von ${v1} km/h auf ${v2} km/h. Auf das Wievielfache steigt seine kinetische Energie?`,giv:[`v₁ = ${v1} km/h`,`v₂ = ${v2} km/h`],a:k,u:'-fach',f:'E₂ : E₁ = (v₂ : v₁)²',tip:'Die Masse bleibt gleich und kürzt sich heraus. Nur das Verhältnis der Geschwindigkeiten zählt – im Quadrat.',sol:[`E₂ : E₁ = (v₂ : v₁)² = (${v2} : ${v1})²`,`= ${fmt(v2/v1,3)}² ≈ <b>${fmt(k,2)}-fach</b>`]}}}
 ];
-let cs={lvl:'1',g:null,t:null,tries:0,done:false,solved:0,att:0,streak:0};
-function cstats(){$('#cSolved').textContent=cs.solved;$('#cStreak').textContent=cs.streak;$('#cQuote').textContent=cs.att?Math.round(cs.solved/cs.att*100)+' %':'–'}
+let cs={lvl:'1',g:null,t:null,tries:0,done:false,solved:0,first:0,att:0,streak:0};
+function cstats(){$('#cSolved').textContent=cs.solved;$('#cStreak').textContent=cs.streak;$('#cQuote').textContent=cs.att?Math.round(cs.first/cs.att*100)+' %':'–'}
 function newCalc(){const pool=GEN.filter(g=>cs.lvl==='m'||String(g.l)===cs.lvl);let g=pick(pool);if(pool.length>1)while(g===cs.g)g=pick(pool);cs.g=g;cs.t=g.f();cs.tries=0;cs.done=false;renderCalc()}
 function renderCalc(){const t=cs.t;$('#ctask').innerHTML=`<p class="kick">${t.k}</p><p class="q">${t.q}</p><ul class="giv">${t.giv.map(g=>`<li>${g}</li>`).join('')}</ul><div class="ansrow"><label class="sr" for="cans">Ergebnis in ${t.u}</label><input id="cans" inputmode="decimal" autocomplete="off" placeholder="Ergebnis"><span class="unit">${t.u}</span><button class="btn pri" id="cchk">Prüfen</button></div><div class="ansrow mt"><button class="btn ghost" id="ctip">Formel-Tipp</button><button class="btn ghost" id="csol">Lösung zeigen</button></div><div id="ctipbox"></div><div id="cfb"></div>`;cstats()}
-function cEnd(ok,shown){const t=cs.t;$('#cans').disabled=true;$('#cchk').disabled=true;$('#csol').disabled=true;$('#cfb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?(cs.streak>2?`Richtig! ${cs.streak} in Folge.`:'Richtig!'):shown?'So geht’s:':'Leider nicht richtig.'}</h3><p class="kick">Lösungsweg</p><ol class="sol">${t.sol.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn pri" id="cnext">Nächste Aufgabe</button></div>`;cstats();$('#cnext').focus({preventScroll:true})}
-function cCheck(){if(cs.done)return;const t=cs.t,inp=$('#cans'),v=parseNum(inp.value);if(!isFinite(v)){$('#cfb').innerHTML='<div class="fb no"><p>Bitte gib eine Zahl ein.</p></div>';inp.focus();return}cs.tries++;if(near(v,t.a)){cs.done=true;cs.att++;cs.solved++;cs.streak++;snd('ok');cEnd(true);if(cs.streak>=5)unlock('serie');if(cs.g&&cs.g.l===2){store.l2=(store.l2|0)+1;save();if(store.l2>=10)unlock('umsteller')}}else if(cs.tries<2){snd('no');$('#cfb').innerHTML=`<div class="fb no"><h3>Noch nicht.</h3><p>${errHint(v,t.a)}</p><p class="kick">Ein Versuch bleibt.</p></div>`;inp.select()}else{cs.done=true;cs.att++;cs.streak=0;snd('no');cEnd(false)}}
+function cEnd(ok,shown){const t=cs.t;$('#cans').disabled=true;$('#cchk').disabled=true;$('#csol').disabled=true;$('#cfb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?(cs.tries>1?`Richtig – im ${cs.tries}. Versuch!`:cs.streak>2?`Richtig! ${cs.streak} in Folge.`:'Richtig!'):shown?'So geht’s:':'Leider nicht richtig.'}</h3><p class="kick">Lösungsweg</p><ol class="sol">${t.sol.map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn pri" id="cnext">Nächste Aufgabe</button></div>`;cstats();$('#cnext').focus({preventScroll:true})}
+function cCheck(){if(cs.done)return;const t=cs.t,inp=$('#cans'),v=parseNum(inp.value);if(!isFinite(v)){$('#cfb').innerHTML='<div class="fb no"><p>Bitte gib eine Zahl ein.</p></div>';inp.focus();return}cs.tries++;if(near(v,t.a)){cs.done=true;cs.att++;cs.solved++;if(cs.tries===1){cs.first++;cs.streak++}else cs.streak=0;snd('ok');cEnd(true);if(cs.streak>=5)unlock('serie');if(cs.g&&cs.g.l===2){store.l2=(store.l2|0)+1;save();if(store.l2>=10)unlock('umsteller')}}else{snd('no');$('#cfb').innerHTML=`<div class="fb no"><h3>Noch nicht.</h3><p>${errHint(v,t.a)}</p><p class="kick">Versuch es noch einmal – so oft du willst. Mit „Lösung zeigen“ siehst du den Rechenweg.</p></div>`;inp.select()}}
 $('#ctask').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='cchk')cCheck();else if(b.id==='cnext')newCalc();else if(b.id==='csol'&&!cs.done){cs.done=true;cs.att++;cs.streak=0;cEnd(false,true)}else if(b.id==='ctip'){$('#ctipbox').innerHTML=`<div class="tipb"><span class="f">${cs.t.f}</span><p>${cs.t.tip}</p></div>`;b.disabled=true}});
 $('#ctask').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cans'){e.preventDefault();cCheck()}});
 $('#lvl').addEventListener('change',e=>{cs.lvl=e.target.value;cs.g=null;store.lvl=cs.lvl;save();newCalc()});
@@ -1109,11 +1113,11 @@ addEventListener('hashchange',()=>setMode(location.hash.slice(1)));
 
 function start(data){
  const d=data&&Array.isArray(data.res)?data:store.story;
- if(d&&Array.isArray(d.res)&&d.res.length===15){const okIds=Array.isArray(d.ids)&&d.ids.length===15&&d.ids.every(x=>Number.isInteger(x)&&x>=0&&x<POOL.length);st.ids=okIds?d.ids:DEF.slice();buildShift(st.ids);st.n=d.n|0;st.res=d.res;st.i=Math.min(Math.max(0,d.i|0),TASKS.length);st.hint=d.hint||{};st.tries=d.tries||{}}
+ if(d&&Array.isArray(d.res)&&d.res.length===15){const okIds=Array.isArray(d.ids)&&d.ids.length===15&&d.ids.every(x=>Number.isInteger(x)&&x>=0&&x<POOL.length);st.ids=okIds?d.ids:DEF.slice();buildShift(st.ids);st.n=d.n|0;st.res=d.res;st.i=Math.min(Math.max(0,d.i|0),TASKS.length);st.hint=d.hint||{};st.tries=d.tries||{};st.wrong=d.wrong||{}}
  sndBtn();renderBadges();renderStory();sortStats();drawFall();drawSpring();drawTruck();oParams();
  setMode(location.hash.slice(1)||'schicht');
 }
-window.claude?.hot?.snapshot(()=>({i:st.i,res:st.res,hint:st.hint,tries:st.tries,ids:st.ids,n:st.n}));
+window.claude?.hot?.snapshot(()=>({i:st.i,res:st.res,hint:st.hint,tries:st.tries,wrong:st.wrong,ids:st.ids,n:st.n}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
